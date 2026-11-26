@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-17",
+  "updated": "2026-11-27",
   "sites": [
     {
       "slug": "petit",
@@ -15,7 +15,7 @@
       "name": "Aurora Go/No-Go",
       "url": "https://aurora.tidymagpie.com/",
       "subject": "For anyone in Australia or New Zealand deciding whether the southern lights are worth going out for tonight.",
-      "inside": "A plain go, maybe or no for 36 places, worked out from NOAA space weather, the cloud forecast and how dark it gets. You can add a spot of your own.",
+      "inside": "A plain go, maybe or no for 36 places, worked out from NOAA space weather, the cloud forecast and how dark it gets. You can add a spot of your own. A Geminids page covers the December meteor shower for the same places.",
       "status": "Live readings refresh every five minutes and always show how old they are.",
       "opened": "2026-11-17"
     },
@@ -27,6 +27,16 @@
       "inside": "A tick-off tracker for all 59 achievements, act by act, with story spoilers hidden until you ask. Release details, editions, cast and a timeline sit alongside.",
       "status": "The achievement list is pre-release and unconfirmed, and gets checked against the released game in launch week.",
       "opened": "2026-11-17"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-11-27",
+      "text": "Added this list of changes across all the sites and a list of dates coming up."
+    },
+    {
+      "date": "2026-11-17",
+      "text": "First version: the directory of sites, how we work, about, contact and privacy."
     }
   ]
 }

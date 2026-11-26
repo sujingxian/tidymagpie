@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { BRAND, longDate } from '../lib/site';
+import { changes, checked } from '../lib/sources';
+
+// Group by month, newest first.
+const months = new Map<string, typeof changes>();
+for (const c of changes) {
+  const key = c.date.slice(0, 7);
+  months.set(key, [...(months.get(key) ?? []), c]);
+}
+const monthName = (key: string) => {
+  const [y, m] = key.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+};
+---
+
+<Base
+  title="Updates: What Changed on Each Site, and When | Tidy Magpie"
+  description="A dated record of every change across the Tidy Magpie sites, and the date each site's facts were last checked against their sources."
+  path="/updates/"
+>
+  <section class="page">
+    <h1>Updates</h1>
+    <p class="lede">
+      Every change to the {BRAND} sites, newest first. Each site keeps its own record; this page puts them together.
+    </p>
+
+    <h2>Last checked</h2>
+    <dl class="rules dated">
+      {checked.map((s) => (
+        <div class="dated-row">
+          <dt>{longDate(s.updated)}</dt>
+          <dd>
+            <a href={s.url}>{s.name}</a>
+            <span class="muted"> Facts checked against the sources listed on <a href={`${s.url}sources/`}>its Sources page</a>.</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    {[...months].map(([key, items]) => (
+      <section>
+        <h2>{monthName(key)}</h2>
+        <dl class="rules dated">
+          {items.map((c) => (
+            <div class="dated-row">
+              <dt>{longDate(c.date)}</dt>
+              <dd>
+                <a href={c.url}>{c.name}</a>
+                <span class="muted"> {c.text}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+
+    <p class="after small muted">
+      Found something out of date? <a href="/contact/">Tell us</a> and say which page it is on.
+    </p>
+  </section>
+</Base>

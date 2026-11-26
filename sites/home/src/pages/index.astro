@@ -2,7 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Magpie from '../components/Magpie.astro';
 import Emblem from '../components/Emblem.astro';
-import { BRAND, ORIGIN, sites, host } from '../lib/site';
+import { BRAND, ORIGIN, sites, host, longDate } from '../lib/site';
+import { changes, events } from '../lib/sources';
+import { dateRange, upcoming } from '../lib/feed';
+
+// Built with today's list; the small script below also hides anything that ends before the visitor's today.
+const soon = upcoming(events, new Date().toISOString().slice(0, 10));
+const latest = changes.slice(0, 4);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -53,6 +59,39 @@ const schema = {
     </ul>
   </section>
 
+  {soon.length > 0 && (
+    <section class="section" aria-labelledby="soon-heading">
+      <h2 id="soon-heading">Coming up</h2>
+      <dl class="rules dated" data-upcoming>
+        {soon.map((e) => (
+          <div class="dated-row" data-to={e.to}>
+            <dt>{dateRange(e.from, e.to)}</dt>
+            <dd>
+              <a href={e.href}>{e.title}</a>
+              <span class="muted"> {e.detail}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="latest-heading">
+    <h2 id="latest-heading">Latest changes</h2>
+    <dl class="rules dated">
+      {latest.map((c) => (
+        <div class="dated-row">
+          <dt>{longDate(c.date)}</dt>
+          <dd>
+            <a href={c.url}>{c.name}</a>
+            <span class="muted"> {c.text}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="after"><a href="/updates/">Every change, and when each site was last checked</a></p>
+  </section>
+
   <section class="section" aria-labelledby="rules-heading">
     <h2 id="rules-heading">How the sites are kept</h2>
     <dl class="rules">
@@ -83,3 +122,16 @@ const schema = {
     </div>
   </section>
 </Base>
+
+<script>
+  // Hide dates that have already passed, so the list is right between rebuilds.
+  const today = new Date();
+  const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const list = document.querySelector<HTMLElement>('[data-upcoming]');
+  if (list) {
+    list.querySelectorAll<HTMLElement>('[data-to]').forEach((row) => {
+      if ((row.dataset.to ?? '') < iso) row.hidden = true;
+    });
+    if (!list.querySelector('[data-to]:not([hidden])')) list.closest('section')?.setAttribute('hidden', '');
+  }
+</script>

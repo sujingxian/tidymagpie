@@ -98,6 +98,13 @@ main { padding-bottom: 5rem; }
 .rules dt { font-weight: 720; padding-right: 2rem; }
 .rules dt:last-of-type, .rules dd:last-of-type { border-bottom: 1px solid var(--rule); }
 .after { margin-top: 1.5rem; }
+/* Date lists: each row keeps its date and text together so a row can be hidden as one */
+.dated { display: block; }
+.dated-row { display: grid; grid-template-columns: minmax(12rem, 17rem) minmax(0, 36em); }
+.dated .dated-row dt, .dated .dated-row dd { border-bottom: 0; }
+.dated .dated-row:last-child dt, .dated .dated-row:last-child dd { border-bottom: 1px solid var(--rule); }
+.dated dd a { font-weight: 650; color: var(--plumage); }
+.dated-row[hidden] { display: none; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--rule); padding: 2.25rem 0 3rem; font-size: 1rem; }
@@ -128,6 +135,8 @@ main { padding-bottom: 5rem; }
   .rules dt { padding-bottom: 0.2rem; }
   .rules dd { border-top: 0; padding-top: 0; }
   .rules dt:last-of-type { border-bottom: 0; }
+  .dated-row { grid-template-columns: minmax(0, 1fr); }
+  .dated .dated-row:last-child dt { border-bottom: 0; }
 }
 
 /* Text pages */
