@@ -16,10 +16,15 @@ const nav = [
   { href: '/release/', label: 'Release' },
   { href: '/codes/', label: 'Codes' },
   { href: '/neighbors/', label: 'Neighbors' },
+  { href: '/neighbors/helpers/', label: 'Skills' },
   { href: '/gifts/', label: 'Gift finder' },
+  { href: '/gacha/', label: 'Gacha' },
   { href: '/birthdays/', label: 'Birthdays' },
   { href: '/checklist/', label: 'Checklist' },
+  { href: '/faq/', label: 'FAQ' },
 ];
+// The most specific match wins, so /neighbors/helpers/ lights up Skills and not Neighbors.
+const current = nav.filter((item) => path.startsWith(item.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
 ---
 
 <!doctype html>
@@ -43,7 +48,7 @@ const nav = [
         <a class="brand" href="/">Tidy Magpie <span>· Petit Planet</span></a>
         <nav class="site-nav" aria-label="Main">
           {nav.map((item) => (
-            <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>
           ))}
         </nav>
       </div>

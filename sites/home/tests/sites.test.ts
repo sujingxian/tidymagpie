@@ -10,7 +10,7 @@ const data = JSON.parse(readFileSync(here('../src/data/sites.json'), 'utf8'));
 const sites: Array<Record<string, string>> = data.sites;
 
 test('every listed site is a real folder in this repository, on its own subdomain', () => {
-  assert.ok(sites.length >= 3);
+  assert.ok(sites.length >= 2);
   assert.equal(new Set(sites.map((s) => s.slug)).size, sites.length);
   for (const s of sites) {
     assert.match(s.slug, /^[a-z]+$/);
@@ -63,7 +63,7 @@ test('the AdSense account in the page head is the one ads.txt authorises', () =>
 // Every site shares one public mailbox. Nothing else that identifies a person or an account belongs in the pages:
 // no other email address, and no link to a code repository apart from the open-source projects the sites credit.
 const MAILBOX = 'hello@tidymagpie.com';
-const CREDITED_REPOSITORIES = ['aburrell/aacgmv2', 'mourner/suncalc'];
+const CREDITED_REPOSITORIES: string[] = [];
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.astro', '.wrangler']);
 const TEXT = new Set(['.astro', '.ts', '.js', '.mjs', '.json', '.css', '.md', '.txt', '.svg', '.py', '.html']);
 
@@ -78,7 +78,7 @@ function textFiles(dir: string): string[] {
 test('one shared mailbox, and no other address or repository link anywhere on the sites', () => {
   const root = fileURLToPath(here('../../'));
   const files = textFiles(root);
-  assert.ok(files.length > 100, 'expected to scan every site folder');
+  assert.ok(files.length > 60, 'expected to scan every site folder');
   let mailboxSeen = 0;
   for (const file of files) {
     const text = readFileSync(file, 'utf8');

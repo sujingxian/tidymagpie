@@ -31,15 +31,13 @@ test('date ranges read naturally', () => {
 
 test('the data the homepage reads from the other sites is there and well formed', () => {
   const petit = json('../../petit/src/data/site.json');
-  const aurora = json('../../aurora/src/data/site.json');
   const heaven = json('../../heaven/src/data/site.json');
-  const geminids = json('../../aurora/src/data/geminids.json');
   const home = json('../src/data/sites.json');
   const iso = /^\d{4}-\d{2}-\d{2}$/;
-  for (const d of [petit.preloadDate, petit.launchDate, heaven.release.date, ...geminids.evenings, petit.updated, aurora.updated, heaven.updated]) {
+  for (const d of [petit.preloadDate, petit.launchDate, heaven.release.date, petit.updated, heaven.updated]) {
     assert.match(d, iso);
   }
-  for (const log of [petit.changelog, aurora.changelog, heaven.changelog, home.changelog]) {
+  for (const log of [petit.changelog, heaven.changelog, home.changelog]) {
     assert.ok(log.length > 0);
     for (const c of log) {
       assert.match(c.date, iso);
@@ -47,8 +45,8 @@ test('the data the homepage reads from the other sites is there and well formed'
     }
   }
   // Pages the homepage links to must exist.
-  for (const page of ['petit/src/pages/release.astro', 'petit/src/pages/checklist.astro', 'aurora/src/pages/geminids.astro', 'heaven/src/pages/release.astro']) {
+  for (const page of ['petit/src/pages/release.astro', 'petit/src/pages/checklist.astro', 'heaven/src/pages/release.astro']) {
     assert.ok(existsSync(here(`../../${page}`)), page);
   }
-  for (const s of ['petit', 'aurora', 'heaven']) assert.ok(existsSync(here(`../../${s}/src/pages/sources.astro`)), s);
+  for (const s of ['petit', 'heaven']) assert.ok(existsSync(here(`../../${s}/src/pages/sources.astro`)), s);
 });

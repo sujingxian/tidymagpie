@@ -7,7 +7,7 @@ The brand homepage at the root domain lists them.
 | --- | --- | --- |
 | `sites/home` | `tidymagpie.com` | Brand homepage: the directory of sites, how we work, about, contact, privacy |
 | `sites/petit` | `petit.tidymagpie.com` | Petit Planet companion: launch info, codes, neighbors, gift finder, birthdays, checklist |
-| `sites/aurora` | `aurora.tidymagpie.com` | Aurora australis go or no-go for Australia and New Zealand: live space weather, cloud and darkness for 36 places, plus a Geminids 2026 page |
+| `sites/aurora` | `aurora.tidymagpie.com` | Closed on 30 November 2026. Every address answers 410 Gone with a short notice |
 | `sites/heaven` | `heaven.tidymagpie.com` | Stranger Than Heaven companion: tracker for all 59 achievements act by act, release, editions, cast, gameplay systems, timeline |
 
 ## Working on a site
@@ -55,33 +55,15 @@ npm run build
 node scripts/smoke.mjs            # browser check; needs: npm install --no-save puppeteer-core
 ```
 
-## Notes on `sites/aurora`
+## Notes on `sites/aurora` (closed)
 
-The pages are static, but the answers are worked out in the visitor's browser from live data:
+The aurora site closed on 30 November 2026. The folder now holds only a stub: `functions/[[path]].js` answers every
+request with a short closing notice, status 410 Gone and `X-Robots-Tag: noindex`, so search engines drop the old pages
+instead of treating them as moved. `npm run build` writes the same notice to `dist/` because Pages needs an output
+folder. The old site is in the git history (last full version: commit `1e969ba`).
 
-- Space weather comes straight from NOAA's public services (`services.swpc.noaa.gov`).
-- Cloud forecasts come from MET Norway through `functions/api/cloud.js`, a Cloudflare Pages Function that
-  Pages picks up from the `functions/` folder with no extra settings. It identifies the site to MET Norway,
-  caches each forecast until its `Expires` time and revalidates with `If-Modified-Since`, as
-  [MET Norway's terms](https://api.met.no/doc/TermsOfService) ask. The logic is in `server/cloud-proxy.js`.
-- Darkness and the moon are calculated on the device with SunCalc.
-
-```bash
-cd sites/aurora
-npm install
-npm test                          # rules, parsers, darkness and the cloud proxy
-npm run build
-node scripts/dev-server.mjs       # preview at http://localhost:4321 with a stand-in cloud API
-node scripts/smoke.mjs            # browser check; needs: npm install --no-save puppeteer-core
-```
-
-`/geminids/` is a seasonal page for the 2026 Geminids. The shower's figures are in `src/data/geminids.json`
-and the sky geometry in `src/lib/meteors.ts`; both are worked out at build time. Only the cloud check runs in the
-browser (`src/lib/geminids.ts`), and it does not call the cloud API until the first watch is within the 96 hours the
-proxy passes on. For another shower, copy the JSON with that shower's IMO figures and dates.
-
-`scripts/build_locations.py` regenerates the magnetic latitudes (`pip install aacgmv2`). They drift slowly;
-once a year is plenty.
+Once Google has dropped the old addresses, the Pages project and the `aurora` DNS record can be deleted in Cloudflare,
+and then this folder can go too.
 
 ## Notes on `sites/heaven`
 

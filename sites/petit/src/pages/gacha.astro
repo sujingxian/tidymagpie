@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+import { BANNERS, COST_PER_CALL, consolidatedRate, meanCycle } from '../lib/gacha';
+
+const overall = (consolidatedRate() * 100).toFixed(4);
+const cycle = meanCycle().toFixed(2);
+const freeCurio = site.freePulls.filter((f) => f.whistle === 'Curio Sea Whistle').reduce((a, f) => a + f.count, 0);
+---
+
+<Base
+  title="Is Petit Planet a Gacha Game? Rates, Pity and a Pull Calculator"
+  description={`Yes, for cosmetics only. Petit Planet's Starsea Call rates (7% base, ${overall}% overall), the 1-in-10 guarantee, what each call costs, the ${freeCurio} free calls confirmed for launch, and a calculator for how many calls you need.`}
+  path="/gacha/"
+>
+  <h1>Is Petit Planet a gacha game?</h1>
+  <p class="lede">
+    Yes, but only for cosmetics. Outfits and furniture come from a draw called the Starsea Call. Neighbors, your planet
+    and the rest of the game are not behind it, and the game is free to play.
+  </p>
+  <div class="notice">
+    Rates and prices here are from the Final Beta (version 0.95), as published in the game's official probability notice
+    for that test. Launch banners, prices and even names can change. We will check them against the released game on
+    December 4.
+  </div>
+
+  <h2>What is in the gacha</h2>
+  <ul>
+    <li>
+      <strong>Starsea Call (Curio banners).</strong> Outfit sets and furniture. One call takes one Curio Sea Whistle,
+      which cost {COST_PER_CALL} Lucasprouts in the Final Beta. That test ran two outfit banners (Galactic Dreamseeker
+      and Astral Dreamseeker, 18 items each) and one furniture banner (Floradise, 24 items).
+    </li>
+    <li>
+      <strong>Productions (Seasonal Goods).</strong> One Sea Whistle per pull, 60 Lucasprouts each. These pay out
+      crafting materials (Yarn or Blocks) rather than finished items.
+    </li>
+    <li>
+      <strong>Not in the gacha:</strong> neighbors, who are met and invited through play. The lead designer says paid
+      items are cosmetic, that paying gives no real advantage, and that over 1,000 clothing and furniture items can be
+      earned free.
+    </li>
+  </ul>
+
+  <h2>Starsea Call rates</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Banner</th><th>Base chance per call</th><th>Overall, with the guarantee</th><th>Guarantee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Outfit Curio (each banner)</td><td>7% for a set piece</td><td>{overall}%</td><td>A set piece at least once every 10 calls</td></tr>
+        <tr><td>Furniture Curio: Miracle pieces</td><td>1.4%</td><td>2.7131%</td><td rowspan="2">A Miracle or Stellar piece at least once every 10 calls</td></tr>
+        <tr><td>Furniture Curio: Stellar pieces</td><td>5.6%</td><td>10.8523%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The two outfit banners each had two Miracle pieces, listed at 0.0365% apiece. The notice does not give
+    a rate for each of the other pieces, so nobody can say exactly how many calls one particular piece takes.
+  </p>
+
+  <h3>Is there soft pity?</h3>
+  <p>
+    No. Some guides say the odds start rising from the 7th call, but the official overall rate rules that out. A flat 7%
+    on every call, with the 10th call guaranteed if the nine before it all miss, gives a hit every {cycle} calls on
+    average. That is exactly {overall}%, the rate in the notice. Any rise in the odds before the 10th call would push
+    the overall rate higher. The calculator below uses the flat-rate model for that reason.
+  </p>
+
+  <h3>Duplicates and the 130-call counter</h3>
+  <p>
+    A duplicate outfit piece turns into Curio Cloth, and a duplicate furniture piece into Curio Blocks. Both can be
+    spent on pieces you are missing and carry over to later seasons. Each banner also has a counter that runs to 130
+    calls and hands back Lucasprouts as it fills. Its exact milestones were not published.
+  </p>
+
+  <h2>Free calls confirmed for launch</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Source</th><th>Reward</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        {site.freePulls.map((f) => (
+          <tr><td>{f.source}</td><td>{f.whistle} ×{f.count}</td><td>{f.note}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    That is <strong>{freeCurio} Starsea Calls</strong> you can count on, plus 10 Productions pulls. Daily tasks and
+    collection rewards also pay Lucasprouts, but how many over a season is an estimate, not a published figure, so we
+    leave it out of the count.
+  </p>
+
+  <h2>How many calls do you need?</h2>
+  <div class="calc" id="calc">
+    <div class="row">
+      <label>
+        What you are after
+        <select id="c-banner">
+          {BANNERS.map((b) => <option value={b.id}>{b.label}</option>)}
+        </select>
+      </label>
+      <label>
+        How many
+        <input id="c-k" type="number" min="1" max="30" value="1" inputmode="numeric" />
+      </label>
+      <label>
+        Curio Sea Whistles you have
+        <input id="c-w" type="number" min="0" max="1000" value={freeCurio} inputmode="numeric" />
+      </label>
+    </div>
+    <div id="c-out" aria-live="polite">
+      <noscript><p>The calculator needs JavaScript. The rates table above has the numbers it uses.</p></noscript>
+    </div>
+  </div>
+  <p class="small muted">
+    Pieces are counted as they drop, duplicates included. The calculator cannot aim at one particular piece, because
+    the per-piece rates were not published. Costs assume the Final Beta price of {COST_PER_CALL} Lucasprouts per call
+    for anything beyond the whistles you hold. Real-money prices for Starberries, the paid currency, have not been
+    announced.
+  </p>
+
+  <p class="small muted">
+    Sources: rates, banner sizes and prices from the official Final Beta Test Starsea Call probability notice as carried
+    by <a href="https://petitplanetguide.net/starsea-call">petitplanetguide.net</a>, cross-checked with
+    <a href="https://mobi.gg/en/tips/petit-planet-gacha/">mobi.gg</a>; Starberries, duplicates and the 130-call counter
+    from both; free calls from the launch announcements listed on our <a href="/codes/">codes page</a> and
+    <a href="https://petitplanetatlas.com/is-it-gacha/">petitplanetatlas.com</a>; the lead designer's comments from a
+    <a href="https://news.qq.com/rain/a/20261115A0BTZB00">Famitsu interview</a> (Chinese). See
+    <a href="/sources/">all sources</a>.
+  </p>
+</Base>
+
+<script>
+  import { BANNERS, callsFor, cdf, expectedCalls, lucasprouts, worstCase } from '../lib/gacha';
+
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement & HTMLSelectElement;
+  const out = document.getElementById('c-out')!;
+  const fmt = (n: number) => n.toLocaleString('en-US');
+  const cost = (calls: number, w: number) => {
+    const lp = lucasprouts(calls, w);
+    return lp === 0 ? 'covered by your whistles' : `${fmt(lp)} Lucasprouts more`;
+  };
+
+  function run() {
+    const banner = BANNERS.find((b) => b.id === $('c-banner').value) ?? BANNERS[0];
+    const k = Math.min(30, Math.max(1, Math.round(Number($('c-k').value) || 1)));
+    const w = Math.min(1000, Math.max(0, Math.round(Number($('c-w').value) || 0)));
+    const max = Math.ceil((k / banner.share) * 40) + 40;
+    const table = cdf(k, banner.share, max);
+    const avg = expectedCalls(k, banner.share);
+    const rows: Array<[string, number | null]> = [
+      ['Half of players get there within', callsFor(table, 0.5)],
+      ['9 in 10 players get there within', callsFor(table, 0.9)],
+      ['99 in 100 players get there within', callsFor(table, 0.99)],
+    ];
+    const worst = worstCase(k, banner.share);
+    const withYours = w >= table.length ? 1 : table[w];
+    const what = `${k} ${banner.hit}${k === 1 ? '' : 's'}`;
+    let html = `<p class="big">${fmt(Math.round(avg))} calls on average</p>`;
+    html += `<p>for ${what}, which is ${cost(Math.round(avg), w)}.</p><ul>`;
+    for (const [label, n] of rows) if (n !== null) html += `<li>${label} <strong>${fmt(n)}</strong> calls (${cost(n, w)})</li>`;
+    html += worst !== null
+      ? `<li>Never more than <strong>${fmt(worst)}</strong> calls, thanks to the 1-in-10 guarantee (${cost(worst, w)})</li>`
+      : `<li>No hard ceiling: the guarantee gives a Miracle or Stellar piece, and only 1 in 5 of those is a Miracle piece.</li>`;
+    html += `</ul><p>Your ${fmt(w)} whistle${w === 1 ? '' : 's'} give a <strong>${(withYours * 100).toFixed(withYours > 0.995 || withYours < 0.005 ? 1 : 0)}%</strong> chance of ${what}.</p>`;
+    out.innerHTML = html;
+  }
+
+  ['c-banner', 'c-k', 'c-w'].forEach((id) => $(id).addEventListener('input', run));
+  run();
+</script>

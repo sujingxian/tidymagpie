@@ -1,22 +1,13 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "sites": [
     {
       "slug": "petit",
       "name": "Petit Planet Companion",
       "url": "https://petit.tidymagpie.com/",
       "subject": "For Petit Planet, the life sim from HoYoverse that launches on 4 December 2026 for PC, iOS and Android.",
-      "inside": "All 17 known neighbors and what they like, a gift finder, a birthday calendar you can subscribe to, launch codes and a checklist for launch day.",
+      "inside": "All 17 known neighbors with what they are good at and what they like, a gift finder, gacha rates with a pull calculator, answers on platforms and multiplayer, a birthday calendar, launch codes and a checklist for launch day.",
       "status": "Built on data from the final beta, which gets checked against the released game in launch week.",
-      "opened": "2026-11-17"
-    },
-    {
-      "slug": "aurora",
-      "name": "Aurora Go/No-Go",
-      "url": "https://aurora.tidymagpie.com/",
-      "subject": "For anyone in Australia or New Zealand deciding whether the southern lights are worth going out for tonight.",
-      "inside": "A plain go, maybe or no for 36 places, worked out from NOAA space weather, the cloud forecast and how dark it gets. You can add a spot of your own. A Geminids page covers the December meteor shower for the same places.",
-      "status": "Live readings refresh every five minutes and always show how old they are.",
       "opened": "2026-11-17"
     },
     {
@@ -30,6 +21,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-30",
+      "text": "Closed Aurora Go/No-Go. Its address now reports that the site has gone."
+    },
     {
       "date": "2026-11-27",
       "text": "Added this list of changes across all the sites and a list of dates coming up."

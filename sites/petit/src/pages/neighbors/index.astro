@@ -20,10 +20,17 @@ const galaxies = ['Hexia', 'Taffeh', 'Norvan', 'Pashah'];
     Frostia and Nerina, were not playable in that test. Everything gets re-checked at launch.
   </div>
 
+  <p>
+    <strong>Deciding who to invite?</strong> The <a href="/neighbors/helpers/">neighbor skills comparison</a> shows who
+    is best at mining, fishing, bug catching and the other voyage jobs, and who waters crops or clears Wildgrass on your
+    planet.
+  </p>
+
   <h2>Neighbors you can invite</h2>
   <p>
     You meet these neighbors on islets while sailing the Starsea, can invite them after a second meeting, and they
-    move in once your planet has room.
+    move in once your planet has room. Heyu, Medowlyn and Rebella were seasonal in the Final Beta: they could only be
+    met while the season ran.
   </p>
   {galaxies.map((g) => (
     <>
@@ -36,6 +43,7 @@ const galaxies = ['Hexia', 'Taffeh', 'Norvan', 'Pashah'];
                 {n.name}
                 {n.zh && <span class="zh" lang="zh-Hans">{n.zh}</span>}
                 {!n.inFinalBeta && <span class="badge">Not in Final Beta</span>}
+                {n.season === 'seasonal' && <span class="badge">Seasonal</span>}
               </h3>
               <p>{n.role} · Birthday {formatBirthday(n.birthday)}</p>
             </a>

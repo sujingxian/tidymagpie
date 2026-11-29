@@ -1,0 +1,239 @@
+---
+import Base from '../../layouts/Base.astro';
+import { invite } from '../../lib/site';
+import { SKILLS, PLANET_JOBS, LEVEL_LABEL, bestFor, planetHelpers, skillOf, type HelperNeighbor } from '../../lib/helpers';
+
+const ns = invite as unknown as HelperNeighbor[];
+const byId = Object.fromEntries(invite.map((n) => [n.id, n]));
+
+const seasonLabel = (s: string | null) =>
+  s === 'seasonal' ? 'Seasonal' : s === 'disputed' ? 'Sources differ' : s === 'standard' ? 'Standard' : 'Unknown';
+
+// Every place where our two sources disagree, listed under the table.
+const disagreements = ns.flatMap((n) =>
+  n.voyage
+    .filter((v) => !v.agree)
+    .map((v) => {
+      const label = SKILLS.find((s) => s.id === v.skill)!.label.toLowerCase();
+      return v.other
+        ? `${n.name}, ${label}: ${LEVEL_LABEL[v.level]} in one source, ${LEVEL_LABEL[v.other]} in the other. We show ${LEVEL_LABEL[v.level]}.`
+        : `${n.name}, ${label}: ${LEVEL_LABEL[v.level]} in one source; the other does not list it.`;
+    }),
+);
+
+// The data the filter script needs, and nothing more.
+const jobs = [
+  ...SKILLS.map((s) => ({
+    id: s.id,
+    label: s.label,
+    kind: 'voyage',
+    rows: bestFor(ns, s.id).map(({ n, s: v }) => ({ id: n.id, name: n.name, level: LEVEL_LABEL[v.level], agree: v.agree, meet: byId[n.id].meet, season: n.season })),
+  })),
+  ...PLANET_JOBS.map((j) => ({
+    id: j.id,
+    label: j.label,
+    kind: 'planet',
+    rows: planetHelpers(ns, j.talent).map(({ n, t }) => ({ id: n.id, name: n.name, level: `Bond ${t.level}: ${t.name}`, agree: t.agree, meet: byId[n.id].meet, season: n.season })),
+  })),
+];
+
+const cell = (n: HelperNeighbor, skill: string) => {
+  const v = skillOf(n, skill);
+  if (!v) return { text: '', cls: 'none' };
+  return { text: (v.level === 'expert' ? '★ ' : '') + LEVEL_LABEL[v.level] + (v.agree ? '' : '*'), cls: v.level };
+};
+---
+
+<Base
+  title="Petit Planet Neighbor Skills: Who to Bring on Starsea Voyages and Who Helps on Your Planet"
+  description="Which Petit Planet neighbor is best at mining, woodcutting, fishing, bug catching, beachcombing and harvesting, which ones water crops or clear Wildgrass, and where to meet each. Final Beta data, checked against a second source."
+  path="/neighbors/helpers/"
+>
+  <p class="small"><a href="/neighbors/">All neighbors</a></p>
+  <h1>Which neighbor helps with what</h1>
+  <p class="lede">
+    You can take up to two neighbors on each Starsea Voyage, and they gather alongside you. Each one is an Expert at
+    some jobs, keen on others and bad at a few. Some also take over chores on your planet once your bond is high enough.
+    Pick a job to see who to bring.
+  </p>
+  <div class="notice">
+    Beta data from the Final Beta (snapshot of October 30, 2026), compared between two independent fan databases. Where
+    they disagree, the entry is marked with * and explained below the table. Everything gets checked again in launch
+    week.
+  </div>
+
+  <h2>Pick a job</h2>
+  <p class="small muted">Starsea Voyage jobs</p>
+  <ul class="chips" id="jobs-voyage">
+    {jobs.filter((j) => j.kind === 'voyage').map((j) => (
+      <li><button class="chip" type="button" data-job={j.id} aria-pressed="false">{j.label}</button></li>
+    ))}
+  </ul>
+  <p class="small muted">Chores on your planet</p>
+  <ul class="chips" id="jobs-planet">
+    {jobs.filter((j) => j.kind === 'planet').map((j) => (
+      <li><button class="chip" type="button" data-job={j.id} aria-pressed="false">{j.label}</button></li>
+    ))}
+  </ul>
+  <div class="result" id="job-result" aria-live="polite">
+    <p class="muted">Pick a job above.</p>
+  </div>
+
+  <h2>Best neighbor for each job</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Job</th><th>Experts</th><th>Also good at it</th></tr>
+      </thead>
+      <tbody>
+        {SKILLS.map((s) => {
+          const list = bestFor(ns, s.id);
+          const experts = list.filter((x) => x.s.level === 'expert');
+          const others = list.filter((x) => x.s.level === 'enthusiast');
+          return (
+            <tr>
+              <td>{s.label}</td>
+              <td>
+                {experts.length
+                  ? experts.map((x, i) => (<>{i > 0 && ', '}<a href={`/neighbors/${x.n.id}/`}>{x.n.name}</a>{!x.s.agree && '*'}</>))
+                  : 'None'}
+              </td>
+              <td>
+                {others.length
+                  ? others.map((x, i) => (<>{i > 0 && ', '}<a href={`/neighbors/${x.n.id}/`}>{x.n.name}</a>{!x.s.agree && '*'}</>))
+                  : 'None'}
+              </td>
+            </tr>
+          );
+        })}
+        {PLANET_JOBS.map((j) => (
+          <tr>
+            <td>{j.label} <span class="muted small">(on your planet)</span></td>
+            <td colspan="2">
+              {planetHelpers(ns, j.talent).map(({ n, t }) => (
+                <><a href={`/neighbors/${n.id}/`}>{n.name}</a>, from bond level {t.level} ({t.name})</>
+              ))}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>All neighbors side by side</h2>
+  <p class="small muted">★ Expert · Enthusiast · Struggles · blank: not listed for that job. Scroll sideways on a phone. Bond talents are on each neighbor's page.</p>
+  <div class="table-scroll">
+    <table class="skills">
+      <thead>
+        <tr>
+          <th>Neighbor</th>
+          {SKILLS.map((s) => <th>{s.label}</th>)}
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ns.map((n) => (
+          <tr>
+            <td><a href={`/neighbors/${n.id}/`}>{n.name}</a>{!n.inFinalBeta && <span class="badge">Not in Final Beta</span>}</td>
+            {SKILLS.map((s) => {
+              const c = cell(n, s.id);
+              return <td class={`lv-${c.cls}`}>{c.text}</td>;
+            })}
+            <td>{seasonLabel(n.season)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Where the sources disagree (*)</h3>
+  <ul class="small">
+    {disagreements.map((d) => <li>{d}</li>)}
+    <li>Dorjelang's level 2 talent, Hatmaker's Lucky Hat (one Hat Box a day), is listed by one source only.</li>
+    {ns.filter((n) => n.voyageNote).map((n) => <li>{n.name}: {n.voyageNote}</li>)}
+  </ul>
+
+  <h2>Who to invite first</h2>
+  <p>
+    This is our reading of the table, not advice from the game. Neighbor slots are limited at the start, so it helps to
+    know what each one brings.
+  </p>
+  <ul>
+    <li>
+      <strong>If you farm:</strong> <a href="/neighbors/yunguo/">Yunguo</a> waters your crops from bond level 5 and runs
+      a crop garden from level 8, and she is an Expert at harvesting.
+    </li>
+    <li>
+      <strong>If Wildgrass keeps coming back:</strong> <a href="/neighbors/tika/">Tika</a> clears it for you from bond
+      level 4. Wildgrass is also the loved gift of Medowlyn and a dislike of Tika's, so do not hand it to the wrong one.
+    </li>
+    <li>
+      <strong>For voyages:</strong> <a href="/neighbors/msafiri/">Msafiri</a> is an Expert at woodcutting and fishing,
+      and <a href="/neighbors/manna/">Manna</a> at mining and woodcutting. Between them they are Experts at
+      mining, woodcutting and fishing. For bugs, bring <a href="/neighbors/isaki/">Isaki</a> or
+      <a href="/neighbors/harpeno/">Harpeno</a>.
+    </li>
+    <li>
+      <strong>Seasonal neighbors:</strong> Heyu, Medowlyn and Rebella only turned up during the season in the Final
+      Beta. The developers say seasonal neighbors cannot be met once their season ends, though later updates will bring
+      ways to meet them again. If you want one of them, meet them while the season runs.
+    </li>
+  </ul>
+
+  <h2>What the levels mean</h2>
+  <p>
+    The game labels each neighbor's voyage jobs as Expert, Enthusiast or Struggles. We have not found published figures
+    for how much more an Expert gathers than an Enthusiast, so the table ranks by label only. Story neighbors (Mobai,
+    Glenn, Elsasani, Mors and Trixie) have no voyage skills or bond talents listed.
+  </p>
+
+  <p class="small muted">
+    Sources: per-neighbor pages at <a href="https://petitplanetgame.wiki/wiki/neighbors/">petitplanetgame.wiki</a>
+    (Final Beta, October 30, 2026), checked against the
+    <a href="https://www.petitplanet-wiki.wiki/characters/Petit-Planet-all-neighbors">neighbor skills list at
+    petitplanet-wiki.wiki</a> and the community wiki at <a href="https://petitplanet.wiki/Neighbor">petitplanet.wiki</a>.
+    Up to two companions per voyage is reported by
+    <a href="https://techwiser.com/petit-planet-starsea-voyage/">TechWiser</a> and by
+    <a href="https://www.sdxdjq.com/204529.html">a Chinese-language guide</a>. The developers' note on seasonal
+    neighbors is from a <a href="https://news.qq.com/rain/a/20261115A0BTZB00">Famitsu interview</a> (Chinese). See
+    <a href="/sources/">all sources</a>.
+  </p>
+</Base>
+
+<script is:inline define:vars={{ jobs }}>
+  (function () {
+    var result = document.getElementById('job-result');
+    var buttons = document.querySelectorAll('button[data-job]');
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+    function show(id) {
+      var job = jobs.find(function (j) { return j.id === id; });
+      if (!job) return;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.job === id ? 'true' : 'false'); });
+      var html = '<h3 style="margin-top:0">' + esc(job.label) + '</h3>';
+      if (!job.rows.length) {
+        html += '<p class="muted">No neighbor is listed for this job.</p>';
+      } else {
+        html += '<ol>';
+        job.rows.forEach(function (r) {
+          html += '<li><a href="/neighbors/' + esc(r.id) + '/">' + esc(r.name) + '</a>: ' + esc(r.level) +
+            (r.agree ? '' : ' <span class="badge">sources differ</span>') +
+            (r.season === 'seasonal' ? ' <span class="badge">seasonal</span>' : '') +
+            '<br><span class="small muted">Where to meet: ' + esc(r.meet) + '</span></li>';
+        });
+        html += '</ol>';
+        if (job.kind === 'voyage') html += '<p class="small muted">Neighbors who struggle with this job are left out.</p>';
+      }
+      result.innerHTML = html;
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { show(b.dataset.job); });
+    });
+    var start = decodeURIComponent(location.hash.slice(1));
+    if (start) show(start);
+  })();
+</script>

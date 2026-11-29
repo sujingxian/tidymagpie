@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+
+// Each answer leads with the short version, so it reads well on its own in search results.
+const faqs = [
+  {
+    id: 'steam',
+    q: 'Is Petit Planet on Steam?',
+    a: 'No. On PC it launches through the Epic Games Store and HoYoverse\'s own launcher. No Steam release has been announced.',
+    more: 'HoYoverse\'s launch announcement names the Epic Games Store and a client download for PC, and nothing else.',
+    src: [['Playnews: launch announcement', 'https://www.playnews.gg/en/announcements/petit-planet-release-date-hoyoverse-s-free-cozy-life-sim-launches-december-4'], ['Gematsu', 'https://www.gematsu.com/2026/08/petit-planet-launches-this-winter']],
+  },
+  {
+    id: 'steam-deck',
+    q: 'Can I play Petit Planet on Steam Deck?',
+    a: 'Not officially. With no Steam version there is no Steam Deck build or compatibility rating, and HoYoverse has said nothing about handheld PCs.',
+    more: 'Running the Windows client on a handheld through other launchers is untested territory: controls, performance and anti-cheat behaviour are all unconfirmed.',
+    src: [['petitplanetwiki.cc: system requirements', 'https://petitplanetwiki.cc/guides/system-requirements/']],
+  },
+  {
+    id: 'switch-2',
+    q: 'Is Petit Planet coming to Switch 2?',
+    a: 'Yes, in 2027. No exact date has been given.',
+    more: 'The developers say syncing progress between a Nintendo Account and the PC and mobile versions is still being worked out with Nintendo, as is a control scheme made for Switch 2. No Switch 1 version has been announced.',
+    src: [['Official press release, via Bahamut GNN (Chinese)', 'https://gnn.gamer.com.tw/detail.php?sn=314291'], ['Famitsu interview, via Tencent News (Chinese)', 'https://news.qq.com/rain/a/20261115A0BTZB00']],
+  },
+  {
+    id: 'ps5',
+    q: 'Is Petit Planet on PS5 or Xbox?',
+    a: 'No. Neither has been announced. At launch it is PC, iOS and Android only, with Switch 2 to follow in 2027.',
+    more: '',
+    src: [['Game8: platforms', 'https://game8.co/games/Petit-Planet/archives/634636'], ['petitplanetwiki.cc', 'https://petitplanetwiki.cc/guides/system-requirements/']],
+  },
+  {
+    id: 'mac',
+    q: 'Is there a Mac version?',
+    a: 'No Mac version has been announced.',
+    more: '',
+    src: [['petitplanet.pro', 'https://petitplanet.pro/']],
+  },
+  {
+    id: 'controller',
+    q: 'Does Petit Planet support controllers?',
+    a: 'Not confirmed. HoYoverse has not published a controller support statement for the PC or mobile versions.',
+    more: 'A Switch 2 control scheme is still being discussed, according to the developers. If you are thinking of buying a controller for this game, wait for launch day.',
+    src: [['petitplanet.life: platforms', 'https://petitplanet.life/platforms/'], ['Famitsu interview (Chinese)', 'https://news.qq.com/rain/a/20261115A0BTZB00']],
+  },
+  {
+    id: 'free',
+    q: 'Is Petit Planet free?',
+    a: 'Yes. It is free to download and play on every platform. Purchases are for cosmetics.',
+    more: 'The lead designer says paying gives no real advantage and that over 1,000 clothing and furniture items can be earned without paying.',
+    src: [['Playnews', 'https://www.playnews.gg/en/announcements/petit-planet-release-date-hoyoverse-s-free-cozy-life-sim-launches-december-4'], ['Famitsu interview (Chinese)', 'https://news.qq.com/rain/a/20261115A0BTZB00']],
+  },
+  {
+    id: 'gacha',
+    q: 'Is Petit Planet a gacha game?',
+    a: 'For cosmetics, yes. Outfits and furniture come from a draw called the Starsea Call. Neighbors are not part of it.',
+    more: 'Our gacha page has the Final Beta rates, the 1-in-10 guarantee, the free calls confirmed for launch and a calculator.',
+    link: ['/gacha/', 'Rates and pull calculator'],
+    src: [],
+  },
+  {
+    id: 'multiplayer',
+    q: 'Is Petit Planet multiplayer?',
+    a: 'Yes, and it is optional. Up to eight players can be on one planet: you plus seven visitors.',
+    more: 'Visitors cannot gather or harvest on your planet unless you allow it, and even then there is a cap on how much they can take. The Galactic Bazaar, a shared hub, holds more players than a planet. You can also play entirely alone. PC, iOS and Android share one account and save.',
+    src: [['Prima Games: interview with the lead designer', 'https://primagames.com/news/petit-planet-multiplayer-features-up-to-eight-players-football-board-games'], ['Insider Gaming', 'https://insider-gaming.com/petit-planet-coming-december/'], ['Gamerpapers', 'https://en.gamerpapers.com/petit-planet-release-date-december-4/']],
+  },
+  {
+    id: 'ai-npc',
+    q: 'Does Petit Planet use AI NPCs, and can I turn them off?',
+    a: 'A few characters, such as Nalo who runs the café in the Galactic Bazaar, chat using generative AI and remember past conversations. No setting to switch them off has been documented.',
+    more: 'The Final Beta had four AI-driven characters. A tester describes them as hosts in the Galactic Bazaar: the café owner, a host who runs word games, and a helper who wanders the square answering questions. After the first test, players were given the choice of whether Nalo keeps the memory of their conversations. The developers say the story itself was written by their writing team without AI-generated content. Reports differ on whether any neighbor on your planet uses AI chat, so we do not say either way.',
+    src: [['Famitsu interview (Chinese)', 'https://news.qq.com/rain/a/20261115A0BTZB00'], ['Toutiao: Final Beta report (Chinese)', 'https://www.toutiao.com/article/7696857892380541476/'], ['TapTap tester review (Chinese)', 'https://www.taptap.cn/app/776320/review'], ['Chinese Wikipedia', 'https://zh.wikipedia.org/zh-hans/%E6%98%9F%E5%B8%83%E8%B0%B7%E5%9C%B0']],
+  },
+  {
+    id: 'launch-time',
+    q: 'What time does Petit Planet launch?',
+    a: `The date is December 4, 2026, given in UTC+8. The hour had not been announced as of ${site.updated}.`,
+    more: 'December 4 in UTC+8 starts at 16:00 UTC on December 3, so players in the Americas and Europe may be able to start on the evening of December 3 local time, depending on the hour HoYoverse picks.',
+    link: ['/release/', 'Release date and pre-download'],
+    src: [],
+  },
+] as const;
+
+const LABELS: Record<string, string> = {"steam": "Steam", "steam-deck": "Steam Deck", "switch-2": "Switch 2", "ps5": "PS5 and Xbox", "mac": "Mac", "controller": "Controller", "free": "Free to play", "gacha": "Gacha", "multiplayer": "Multiplayer", "ai-npc": "AI NPCs", "launch-time": "Launch time"};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  title="Petit Planet FAQ: Steam, Steam Deck, Switch 2, PS5, Controller, Multiplayer and AI NPCs"
+  description="Straight answers on Petit Planet: not on Steam or PS5, Switch 2 in 2027, controller support unconfirmed, free to play, up to 8 players per planet, and which characters use AI chat."
+  path="/faq/"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <h1>Petit Planet questions, answered</h1>
+  <p class="lede">
+    The short answers first, then the detail and where it comes from. Last checked {site.updated}.
+  </p>
+
+  <nav aria-label="Questions">
+    <ul class="chips">
+      {faqs.map((f) => <li><a class="chip" href={`#${f.id}`}>{LABELS[f.id]}</a></li>)}
+    </ul>
+  </nav>
+
+  {faqs.map((f) => (
+    <section id={f.id}>
+      <h2>{f.q}</h2>
+      <p><strong>{f.a}</strong></p>
+      {f.more && <p>{f.more}</p>}
+      {'link' in f && f.link && <p><a href={f.link[0]}>{f.link[1]}</a></p>}
+      {f.src.length > 0 && (
+        <p class="small muted">
+          Source{f.src.length > 1 ? 's' : ''}:{' '}
+          {f.src.map(([name, url], i) => (<>{i > 0 && '; '}<a href={url}>{name}</a></>))}
+        </p>
+      )}
+    </section>
+  ))}
+</Base>

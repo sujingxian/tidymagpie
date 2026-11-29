@@ -105,3 +105,20 @@ button.chip[aria-pressed='true'] { border-color: var(--accent); background: var(
   .facts { grid-template-columns: 1fr; gap: 0; }
   .facts dd { margin-bottom: 10px; }
 }
+
+/* Neighbor skills table */
+table.skills td { white-space: nowrap; }
+.lv-expert { font-weight: 600; color: var(--accent); }
+.lv-struggles { color: var(--dislike); }
+.result ol { margin: 0; padding-left: 1.3em; }
+.result li { margin-bottom: 8px; }
+
+/* Calculator */
+.calc { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 14px 0; }
+.calc label { display: block; font-size: 15px; margin: 0 0 12px; }
+.calc select, .calc input { display: block; margin-top: 4px; font: inherit; font-size: 16px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; max-width: 100%; }
+.calc input { width: 8em; }
+.calc select { width: 100%; }
+.calc .row label:first-child { flex: 1 1 100%; }
+.calc .row { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.big { font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--accent); }

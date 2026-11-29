@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { neighbors, formatBirthday, tagZh, crossChecked } from '../../lib/site';
+import { SKILLS, LEVEL_LABEL, type HelperNeighbor } from '../../lib/helpers';
 
 export function getStaticPaths() {
   return neighbors.map((n) => ({ params: { id: n.id }, props: { n } }));
@@ -12,12 +13,16 @@ const prev = neighbors[(i - 1 + neighbors.length) % neighbors.length];
 const next = neighbors[(i + 1) % neighbors.length];
 const isInvite = n.type === 'invite';
 const checked = crossChecked(n);
+const h = n as unknown as HelperNeighbor;
+const order = { expert: 0, enthusiast: 1, struggles: 2 } as const;
+const voyage = [...h.voyage].sort((a, b) => order[a.level] - order[b.level]);
+const skillLabel = (id: string) => SKILLS.find((s) => s.id === id)?.label ?? id;
 
 const title = isInvite
-  ? `${n.name} Gift Guide: Loved Gifts, Likes and Dislikes (Petit Planet)`
-  : `${n.name} in Petit Planet: Role and Birthday`;
+  ? `${n.name} in Petit Planet: Loved Gifts, Skills, Bond Talents and Birthday`
+  : `${n.name} in Petit Planet: Role, Birthday and What Is Known`;
 const description = isInvite
-  ? `What to give ${n.name} in Petit Planet: ${n.loved.length} loved gifts, liked tags and the gifts ${n.name} refuses, plus birthday and home galaxy. Final Beta data with sources.`
+  ? `What to give ${n.name} in Petit Planet (${n.loved.length} loved gifts, likes and dislikes), what ${n.name} is good at on Starsea Voyages, bond talents, where to meet and birthday. Final Beta data with sources.`
   : `${n.name} is one of the story neighbors in Petit Planet. Role, birthday and what is known so far, with sources.`;
 ---
 
@@ -37,9 +42,13 @@ const description = isInvite
     <div class="notice">{n.name} was not playable in the Final Beta. The details below come from earlier tests and are the most likely on this site to change.</div>
   )}
 
+  {h.season === 'seasonal' && (
+    <div class="notice">Seasonal neighbor: in the Final Beta {n.name} could only be met while the season ran. The developers say seasonal neighbors cannot be met after their season ends, though later updates will bring ways to meet them again.</div>
+  )}
+
   <dl class="facts">
     <dt>Type</dt>
-    <dd>{isInvite ? 'Invite neighbor' : 'Story neighbor'}</dd>
+    <dd>{isInvite ? (h.season === 'seasonal' ? 'Invite neighbor, seasonal' : 'Invite neighbor') : 'Story neighbor'}</dd>
     <dt>Home galaxy</dt>
     <dd>{n.galaxy ?? 'Not tied to a galaxy'}</dd>
     <dt>Role</dt>
@@ -53,6 +62,48 @@ const description = isInvite
       </>
     )}
   </dl>
+
+  {isInvite && (
+    <>
+      <h2>Starsea Voyage skills</h2>
+      {voyage.length > 0 ? (
+        <>
+          <p>What {n.name} is good at when you bring them along on a Starsea Voyage.</p>
+          <ul class="chips">
+            {voyage.map((v) => (
+              <li class={`chip ${v.level === 'expert' ? 'like' : v.level === 'struggles' ? 'dislike' : ''}`}>
+                {v.level === 'expert' && '★ '}{skillLabel(v.skill)}: {LEVEL_LABEL[v.level]}
+                {!v.agree && <span class="badge">{v.other ? `other source: ${LEVEL_LABEL[v.other]}` : 'one source'}</span>}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p>{h.voyageNote || 'No skills are documented yet.'}</p>
+      )}
+
+      <h2>Bond talents</h2>
+      {h.talents.length > 0 ? (
+        <ul>
+          {h.talents.map((t) => (
+            <li>
+              <strong>{t.level !== null ? `Bond level ${t.level}: ` : ''}{t.name}.</strong> {t.effect}
+              {!t.agree && <span class="badge">one source</span>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No bond talents are documented yet.</p>
+      )}
+
+      <h2>Where to meet {n.name}</h2>
+      <p>
+        {n.meet} After the first meeting, meet {n.name} again on any islet to invite them for a visit; once their
+        short quest is done and your planet has room, they can move in.
+      </p>
+      <p class="small"><a href="/neighbors/helpers/">Compare every neighbor's skills and talents</a></p>
+    </>
+  )}
 
   {isInvite ? (
     <>
@@ -125,7 +176,9 @@ const description = isInvite
         {' '}and <a href="https://petitplanetgame.wiki/guides/neighbor-gifts/">gift table</a>
       </>
     )}
-    {' '}at petitplanetgame.wiki (Final Beta snapshot, October 30, 2026); Chinese names and tags from the
+    {' '}at petitplanetgame.wiki (Final Beta snapshot, October 30, 2026); voyage skills and bond talents checked
+    against <a href="https://www.petitplanet-wiki.wiki/characters/Petit-Planet-all-neighbors">petitplanet-wiki.wiki</a>
+    and <a href="https://petitplanet.wiki/Neighbor">petitplanet.wiki</a>; Chinese names and tags from the
     Chinese-language sources listed on the <a href="/sources/">sources page</a>.
   </p>
 
