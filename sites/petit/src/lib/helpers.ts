@@ -25,6 +25,8 @@ export interface HelperNeighbor {
   type: string;
   season: 'standard' | 'seasonal' | 'disputed' | null;
   inFinalBeta: boolean;
+  /** False for neighbors seen in earlier tests who are not in the launch lineup. */
+  inLaunch: boolean;
   voyage: VoyageSkill[];
   talents: Talent[];
 }

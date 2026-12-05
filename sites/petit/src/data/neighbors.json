@@ -8,6 +8,7 @@
     "role": "Cultivator",
     "birthday": "09-19",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [
       {
         "en": "Apple",
@@ -77,6 +78,7 @@
     "role": "Battle Beetle Trainer",
     "birthday": "07-22",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [
       {
         "en": "Kabuto Beetle",
@@ -150,6 +152,7 @@
     "role": "Hatmaker",
     "birthday": "05-02",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [
       {
         "en": "Caterpillar Fungus Herbal Remedy",
@@ -233,6 +236,7 @@
     "role": "Action Actor",
     "birthday": "02-22",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [
       {
         "en": "Peach Grove Master Wooden Dummy",
@@ -296,6 +300,7 @@
     "role": "Adventure Guide",
     "birthday": "08-08",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [
       {
         "en": "Grainharvester's Haystacks",
@@ -372,6 +377,7 @@
     "role": "Starsea Patrol Officer",
     "birthday": "12-07",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [
       {
         "en": "Harborlight Signal Mood Light",
@@ -444,6 +450,7 @@
     "role": "Agriculture Student",
     "birthday": "08-16",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [
       {
         "en": "Avocado",
@@ -475,7 +482,7 @@
       "Study Supplies"
     ],
     "note": "Wildgrass is Medowlyn's loved gift and Tika's dislike. Easy to mix up when you are handing out gifts in a row.",
-    "season": "disputed",
+    "season": "standard",
     "voyage": [
       {
         "skill": "beachcombing",
@@ -508,7 +515,7 @@
         "agree": true
       }
     ],
-    "meet": "Starsea Voyage, Taffeh zone T31, Fruit-Laden Islet. One source lists her as a seasonal neighbor instead."
+    "meet": "Starsea Voyage, Taffeh zone T31, Fruit-Laden Islet."
   },
   {
     "id": "rebella",
@@ -519,6 +526,7 @@
     "role": "Gemsmith",
     "birthday": "02-09",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [
       {
         "en": "Goldflux Ore",
@@ -574,7 +582,7 @@
         "agree": true
       }
     ],
-    "meet": "Seasonal: in the Final Beta she appeared in Hexia zone H84 during the season (September 20 to December 25, 2026)."
+    "meet": "Seasonal: she arrives with the Season of Snowfall, which starts on December 11, 2026 at 06:00 (UTC+8). In the Final Beta she appeared in Hexia zone H84 while the season ran."
   },
   {
     "id": "medowlyn",
@@ -585,6 +593,7 @@
     "role": "Plushie Designer",
     "birthday": "07-05",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [
       {
         "en": "Wildgrass",
@@ -644,7 +653,7 @@
         "agree": true
       }
     ],
-    "meet": "Seasonal: in the Final Beta she appeared in Hexia zone H84 during the season (September 20 to December 25, 2026)."
+    "meet": "Seasonal: she arrives with the Season of Snowfall, which starts on December 11, 2026 at 06:00 (UTC+8). In the Final Beta she appeared in Hexia zone H84 while the season ran."
   },
   {
     "id": "heyu",
@@ -655,6 +664,7 @@
     "role": "Hot Spring Innkeeper",
     "birthday": "02-15",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [
       {
         "en": "Crane of Longevity Calligraphy Set",
@@ -683,9 +693,9 @@
     "note": "",
     "season": "seasonal",
     "voyage": [],
-    "voyageNote": "Our two sources give different skill lists for Heyu (one says mining, woodcutting and harvesting, the other bug catching and fishing), so we list none until launch.",
+    "voyageNote": "Our two sources give different skill lists for Heyu (one says mining, woodcutting and harvesting, the other bug catching and fishing), so we list none until a source from the released game settles it.",
     "talents": [],
-    "meet": "Seasonal: in the Final Beta Heyu appeared in Hexia zone H84 during the season (September 20 to December 25, 2026)."
+    "meet": "Seasonal: Heyu arrives with the Season of Snowfall, which starts on December 11, 2026 at 06:00 (UTC+8). In the Final Beta Heyu appeared in Hexia zone H84 while the season ran."
   },
   {
     "id": "frostia",
@@ -696,6 +706,7 @@
     "role": "Mystic Scholar",
     "birthday": "09-09",
     "inFinalBeta": false,
+    "inLaunch": false,
     "loved": [
       {
         "en": "Realm of Stars Ballgown",
@@ -717,10 +728,10 @@
       "Purple"
     ],
     "disliked": [],
-    "note": "Not playable in the Final Beta; her data comes from earlier tests. An older Chinese list also gave dislikes (shore creatures and pineapple), but no Final Beta source repeats them, so we leave them out until launch.",
+    "note": "Not in the game at launch, and not playable in the Final Beta: her data comes from earlier tests. An older Chinese list also gave dislikes (shore creatures and pineapple), but no Final Beta source repeats them, so we leave them out.",
     "season": null,
     "voyage": [],
-    "voyageNote": "Not playable in the Final Beta, so no skills are documented.",
+    "voyageNote": "Not playable in the Final Beta or at launch, so no skills are listed.",
     "talents": [
       {
         "level": null,
@@ -729,7 +740,7 @@
         "agree": true
       }
     ],
-    "meet": "Not in the Final Beta. Where she will appear at launch is unknown."
+    "meet": "Not in the game at launch. Launch guides list ten invite neighbors and Frostia is not one of them. No arrival date has been announced."
   },
   {
     "id": "nerina",
@@ -740,6 +751,7 @@
     "role": "Composer",
     "birthday": "06-08",
     "inFinalBeta": false,
+    "inLaunch": false,
     "loved": [
       {
         "en": "Tidal Wave Yogurt",
@@ -765,12 +777,12 @@
       "Pepper (Type)",
       "Clock"
     ],
-    "note": "Not playable in the Final Beta. Treat everything here as provisional until launch.",
+    "note": "Not in the game at launch, and not playable in the Final Beta. Treat everything here as provisional.",
     "season": null,
     "voyage": [],
-    "voyageNote": "Not playable in the Final Beta, so no skills are documented.",
+    "voyageNote": "Not playable in the Final Beta or at launch, so no skills are listed.",
     "talents": [],
-    "meet": "Not in the Final Beta. Where she will appear at launch is unknown."
+    "meet": "Not in the game at launch. Launch guides list ten invite neighbors and Nerina is not one of them. No arrival date has been announced."
   },
   {
     "id": "mobai",
@@ -781,6 +793,7 @@
     "role": "Life Coordinator",
     "birthday": "02-19",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [],
     "liked": [],
     "disliked": [],
@@ -800,6 +813,7 @@
     "role": "Starsea Racer",
     "birthday": "02-14",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [],
     "liked": [],
     "disliked": [],
@@ -819,6 +833,7 @@
     "role": "Shopkeeper",
     "birthday": "05-01",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [],
     "liked": [],
     "disliked": [],
@@ -838,6 +853,7 @@
     "role": "Curator of the Omni-Gallery",
     "birthday": "12-08",
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [],
     "liked": [],
     "disliked": [],
@@ -857,10 +873,11 @@
     "role": null,
     "birthday": null,
     "inFinalBeta": true,
+    "inLaunch": true,
     "loved": [],
     "liked": [],
     "disliked": [],
-    "note": "Very little is documented: no reliable role or birthday yet.",
+    "note": "Very little is documented. Most sources describe her as the newscaster of the Miracle Parade, but they give different titles (Parade Newscaster, News Anchor, Event Coordinator), and only one list gives a birthday. Neither field is filled in until sources agree.",
     "season": null,
     "voyage": [],
     "voyageNote": "",

@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { invite, allTags, tagZh } from '../lib/site';
+import { invite, atLaunch, notYet, allTags, tagZh } from '../lib/site';
 
 const finderData = invite.map((n) => ({ id: n.id, name: n.name, liked: n.liked, disliked: n.disliked }));
 ---
 
 <Base
   title="Petit Planet Gift Finder: Who Likes What"
-  description="Pick any gift tag in Petit Planet and see which neighbors like it and which refuse it. Includes the full table of loved gifts, likes and dislikes for all 12 invite neighbors."
+  description={`Pick any gift tag in Petit Planet and see which neighbors like it and which refuse it. Includes the full table of loved gifts, likes and dislikes for the ${atLaunch.length} invite neighbors in the launch version and ${notYet.length} from earlier tests.`}
   path="/gifts/"
 >
   <h1>Petit Planet gift finder</h1>
@@ -56,7 +56,7 @@ const finderData = invite.map((n) => ({ id: n.id, name: n.name, liked: n.liked, 
           <tr>
             <td>
               <a href={`/neighbors/${n.id}/`}>{n.name}</a>
-              {!n.inFinalBeta && <span class="badge">Not in Final Beta</span>}
+              {!n.inLaunch && <span class="badge">Not in the game yet</span>}
             </td>
             <td>{n.loved.map((i) => i.en).join(', ')}</td>
             <td>{n.liked.join(', ')}</td>

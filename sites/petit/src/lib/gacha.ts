@@ -8,7 +8,8 @@
 
 export const BASE = 0.07;
 export const PITY = 10;
-export const COST_PER_CALL = 80; // Lucasprouts per Starsea Call (one Curio Sea Whistle), Final Beta price
+// Lucasprouts per Starsea Call (one Curio Sea Whistle). Final Beta price; two launch guides give the same figure.
+export const COST_PER_CALL = 80;
 
 export interface Banner {
   id: string;

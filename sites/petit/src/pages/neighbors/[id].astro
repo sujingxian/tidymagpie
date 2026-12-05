@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { neighbors, formatBirthday, tagZh, crossChecked } from '../../lib/site';
+import { site, neighbors, formatBirthday, tagZh, crossChecked } from '../../lib/site';
 import { SKILLS, LEVEL_LABEL, type HelperNeighbor } from '../../lib/helpers';
 
 export function getStaticPaths() {
@@ -21,9 +21,11 @@ const skillLabel = (id: string) => SKILLS.find((s) => s.id === id)?.label ?? id;
 const title = isInvite
   ? `${n.name} in Petit Planet: Loved Gifts, Skills, Bond Talents and Birthday`
   : `${n.name} in Petit Planet: Role, Birthday and What Is Known`;
-const description = isInvite
-  ? `What to give ${n.name} in Petit Planet (${n.loved.length} loved gifts, likes and dislikes), what ${n.name} is good at on Starsea Voyages, bond talents, where to meet and birthday. Final Beta data with sources.`
-  : `${n.name} is one of the story neighbors in Petit Planet. Role, birthday and what is known so far, with sources.`;
+const description = !isInvite
+  ? `${n.name} is one of the story neighbors in Petit Planet. Role, birthday and what is known so far, with sources.`
+  : n.inLaunch
+    ? `What to give ${n.name} in Petit Planet (${n.loved.length} loved gifts, likes and dislikes), what ${n.name} is good at on Starsea Voyages, bond talents, where to meet and birthday. Final Beta data with sources.`
+    : `${n.name} appeared in earlier Petit Planet tests and is not in the game at launch. What those tests showed: ${n.loved.length} loved gifts, likes, role and birthday, with sources.`;
 ---
 
 <Base title={title} description={description} path={`/neighbors/${n.id}/`}>
@@ -33,22 +35,32 @@ const description = isInvite
     {n.zh && <span class="zh" lang="zh-Hans">{n.zh}</span>}
   </h1>
   <p class="lede">
-    {isInvite
-      ? `${n.name}, the ${n.role}, is a neighbor from the ${n.galaxy} galaxy you can invite to your planet.`
-      : `${n.name}${n.role ? `, the ${n.role},` : ''} settles on your planet through the main story.`}
+    {!isInvite
+      ? `${n.name}${n.role ? `, the ${n.role},` : ''} settles on your planet through the main story.`
+      : n.inLaunch
+        ? `${n.name}, the ${n.role}, is a neighbor from the ${n.galaxy} galaxy you can invite to your planet.`
+        : `${n.name}, the ${n.role}, is a neighbor from the ${n.galaxy} galaxy who appeared in earlier tests and is not in the game yet.`}
   </p>
 
-  {!n.inFinalBeta && (
-    <div class="notice">{n.name} was not playable in the Final Beta. The details below come from earlier tests and are the most likely on this site to change.</div>
+  {!n.inLaunch && (
+    <div class="notice">
+      {n.name} is not in the game at launch. Launch guides checked on December 5, 2026 list ten invite neighbors, and
+      {n.name} is not one of them. {n.name} was not playable in the Final Beta either, so the details below come from
+      earlier tests and are the most likely on this site to change.
+    </div>
   )}
 
   {h.season === 'seasonal' && (
-    <div class="notice">Seasonal neighbor: in the Final Beta {n.name} could only be met while the season ran. The developers say seasonal neighbors cannot be met after their season ends, though later updates will bring ways to meet them again.</div>
+    <div class="notice">
+      Seasonal neighbor: {n.name} arrives with the {site.season.name}, which starts on {site.season.starts}. In the
+      Final Beta {n.name} could only be met while the season ran. The developers say seasonal neighbors cannot be met
+      after their season ends, though later updates will bring ways to meet them again.
+    </div>
   )}
 
   <dl class="facts">
     <dt>Type</dt>
-    <dd>{isInvite ? (h.season === 'seasonal' ? 'Invite neighbor, seasonal' : 'Invite neighbor') : 'Story neighbor'}</dd>
+    <dd>{!isInvite ? 'Story neighbor' : !n.inLaunch ? 'Invite neighbor, not in the game yet' : h.season === 'seasonal' ? 'Invite neighbor, seasonal' : 'Invite neighbor'}</dd>
     <dt>Home galaxy</dt>
     <dd>{n.galaxy ?? 'Not tied to a galaxy'}</dd>
     <dt>Role</dt>
@@ -97,10 +109,14 @@ const description = isInvite
       )}
 
       <h2>Where to meet {n.name}</h2>
-      <p>
-        {n.meet} After the first meeting, meet {n.name} again on any islet to invite them for a visit; once their
-        short quest is done and your planet has room, they can move in.
-      </p>
+      {n.inLaunch ? (
+        <p>
+          {n.meet} After the first meeting, meet {n.name} again on any islet. From bond level 2 you can invite them
+          for a visit, and at bond level 3, once their short quest is done and your planet has room, they can move in.
+        </p>
+      ) : (
+        <p>{n.meet}</p>
+      )}
       <p class="small"><a href="/neighbors/helpers/">Compare every neighbor's skills and talents</a></p>
     </>
   )}
@@ -178,8 +194,9 @@ const description = isInvite
     )}
     {' '}at petitplanetgame.wiki (Final Beta snapshot, October 30, 2026); voyage skills and bond talents checked
     against <a href="https://www.petitplanet-wiki.wiki/characters/Petit-Planet-all-neighbors">petitplanet-wiki.wiki</a>
-    and <a href="https://petitplanet.wiki/Neighbor">petitplanet.wiki</a>; Chinese names and tags from the
-    Chinese-language sources listed on the <a href="/sources/">sources page</a>.
+    and <a href="https://petitplanet.wiki/Neighbor">petitplanet.wiki</a>. Chinese names and tags come from
+    Chinese-language sources, and the launch lineup, the season start and the bond levels for visits and moving in
+    from launch guides. All of them are listed on the <a href="/sources/">sources page</a>.
   </p>
 
   <nav class="pager" aria-label="Neighbors">

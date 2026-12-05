@@ -49,6 +49,7 @@ const afterLaunch = [...sorted.filter((n) => n.birthday! >= '12-04'), ...sorted.
                 <td>
                   <a href={`/neighbors/${n.id}/`}>{n.name}</a>
                   {n.zh && <span class="zh" lang="zh-Hans">{n.zh}</span>}
+                  {!n.inLaunch && <span class="badge">Not in the game yet</span>}
                 </td>
                 <td class="muted">{n.type === 'invite' ? `${n.galaxy} · ${n.role}` : `Story neighbor${n.role ? ` · ${n.role}` : ''}`}</td>
               </tr>

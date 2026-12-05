@@ -6,6 +6,7 @@ import { BANNERS, COST_PER_CALL, consolidatedRate, meanCycle } from '../lib/gach
 const overall = (consolidatedRate() * 100).toFixed(4);
 const cycle = meanCycle().toFixed(2);
 const freeCurio = site.freePulls.filter((f) => f.whistle === 'Curio Sea Whistle').reduce((a, f) => a + f.count, 0);
+const freeSea = site.freePulls.filter((f) => f.whistle === 'Sea Whistle').reduce((a, f) => a + f.count, 0);
 ---
 
 <Base
@@ -20,21 +21,25 @@ const freeCurio = site.freePulls.filter((f) => f.whistle === 'Curio Sea Whistle'
   </p>
   <div class="notice">
     Checked against the released game on December 5, 2026: the official launch probability notice keeps the base and
-    overall rates and the 1-in-10 guarantee from the Final Beta (version 0.95). Whistle prices in Lucasprouts and the
-    130-call counter below are still Final Beta figures until we can check them.
+    overall rates and the 1-in-10 guarantee from the Final Beta (version 0.95). Launch guides now give the milestones
+    of the 130-call counter and the banner end dates. Two of them list the same whistle prices in Lucasprouts as the
+    Final Beta, while a third could not find that option in the game. The details are below.
   </div>
 
   <h2>What is in the gacha</h2>
   <ul>
     <li>
       <strong>Starsea Call (Curio banners).</strong> Outfit sets and furniture. One call takes one Curio Sea Whistle,
-      which cost {COST_PER_CALL} Lucasprouts in the Final Beta. The launch banners are the same three the Final Beta
-      ran: two outfit banners (Galactic Dreamseeker and Astral Dreamseeker, 18 items each) and one furniture banner
-      (Floradise, 24 items).
+      priced at {COST_PER_CALL} Lucasprouts as in the Final Beta (see <a href="#lucasprouts">paying in Lucasprouts</a>
+      below). The
+      launch banners are the same three the Final Beta ran: two outfit banners (Galactic Dreamseeker and Astral
+      Dreamseeker, 18 items each) and one furniture banner (Floradise, 24 items). The Dreamseeker banners run until
+      January 13, 2027, 05:59 (server time), and Floradise until February 24, 2027, 05:29 (UTC+8).
     </li>
     <li>
-      <strong>Productions (Seasonal Goods).</strong> One Sea Whistle per pull, 60 Lucasprouts each. These pay out
-      crafting materials (Yarn or Blocks) rather than finished items.
+      <strong>Productions (Seasonal Picks).</strong> One Sea Whistle per pull, 60 Lucasprouts each. These pay out
+      crafting materials (Yarn or Blocks) rather than finished items. The launch sets are Cloud Waltz, Unfallen Rain
+      and Sprouting Star, until January 5, 2027, 05:59 (server time).
     </li>
     <li>
       <strong>Not in the gacha:</strong> neighbors, who are met and invited through play. The lead designer says paid
@@ -72,8 +77,17 @@ const freeCurio = site.freePulls.filter((f) => f.whistle === 'Curio Sea Whistle'
   <h3>Duplicates and the 130-call counter</h3>
   <p>
     A duplicate outfit piece turns into Curio Cloth, and a duplicate furniture piece into Curio Blocks. Both can be
-    spent on pieces you are missing and carry over to later seasons. Each banner also has a counter that runs to 130
-    calls and hands back Lucasprouts as it fills. Its exact milestones were not published.
+    spent on pieces you are missing and carry over to later seasons. Each Curio banner also keeps its own counter,
+    called Starsea's Grace, which hands Lucasprouts back as your calls on that banner add up: 100 at 5 calls, then 200
+    each at 25, 60, 95 and 130 calls. That is 900 Lucasprouts back over 130 calls.
+  </p>
+
+  <h3 id="lucasprouts">Can you still pay in Lucasprouts?</h3>
+  <p>
+    Two launch guides say yes, at the Final Beta prices: {COST_PER_CALL} Lucasprouts for a Starsea Call and 60 for a
+    Production. One of them describes the game offering to buy the missing whistles when you call. A third guide could
+    not find that option on launch night and only saw whistles sold for Starberries, the paid currency, at the same
+    numbers. The calculator below uses {COST_PER_CALL} Lucasprouts per call.
   </p>
 
   <h2>Free calls confirmed for launch</h2>
@@ -90,9 +104,9 @@ const freeCurio = site.freePulls.filter((f) => f.whistle === 'Curio Sea Whistle'
     </table>
   </div>
   <p>
-    That is <strong>{freeCurio} Starsea Calls</strong> you can count on, plus 10 Productions pulls. Daily tasks and
-    collection rewards also pay Lucasprouts, but how many over a season is an estimate, not a published figure, so we
-    leave it out of the count.
+    That is <strong>{freeCurio} Starsea Calls</strong> you can count on, plus {freeSea} Productions pulls. Daily tasks
+    and collection rewards also pay Lucasprouts, but how many over a season is an estimate, not a published figure, so
+    we leave it out of the count.
   </p>
 
   <h2>How many calls do you need?</h2>
@@ -118,23 +132,29 @@ const freeCurio = site.freePulls.filter((f) => f.whistle === 'Curio Sea Whistle'
     </div>
   </div>
   <p class="small muted">
-    Pieces are counted as they drop, duplicates included. Costs assume the Final Beta price of {COST_PER_CALL}
-    Lucasprouts per call for anything beyond the whistles you hold. Real-money prices for Starberries, the paid
-    currency, are not covered here.
+    Pieces are counted as they drop, duplicates included. Costs assume {COST_PER_CALL} Lucasprouts per call for
+    anything beyond the whistles you hold, and leave out what Starsea's Grace pays back. Real-money prices for
+    Starberries, the paid currency, are not covered here.
   </p>
 
   <p class="small muted">
     Sources: launch rates, guarantee and banners from the official launch Starsea Call probability notice as carried by
     <a href="https://meowdb.com/db/petit-planet/starsea-call">meowdb.com</a> and
-    <a href="https://petitplanetwiki.net/starsea-call/">petitplanetwiki.net</a>, checked December 5, 2026; Final Beta
-    rates, banner sizes and prices from the official Final Beta Test notice as carried by
-    <a href="https://petitplanetguide.net/starsea-call">petitplanetguide.net</a>, cross-checked with
-    <a href="https://mobi.gg/en/tips/petit-planet-gacha/">mobi.gg</a>; Starberries, duplicates and the 130-call counter
+    <a href="https://petitplanetwiki.net/starsea-call/">petitplanetwiki.net</a>, checked December 5, 2026; whistle
+    prices at launch, the Starsea's Grace milestones and banner end dates from
+    <a href="https://gamerant.com/petit-planet-best-banner-which-starsea-call-pull/">Game Rant's launch banners guide</a>
+    and petitplanetwiki.net, with the end dates also in
+    <a href="https://outputlag.com/guides/petit-planet-gacha/">outputlag.com's gacha guide</a>, which is the guide
+    that could not find the Lucasprouts option; Final Beta rates, banner sizes and prices from the official Final Beta
+    Test notice as carried by <a href="https://petitplanetguide.net/starsea-call">petitplanetguide.net</a>,
+    cross-checked with <a href="https://mobi.gg/en/tips/petit-planet-gacha/">mobi.gg</a>; Starberries and duplicates
     from both; free calls from the official <a href="https://planet.hoyoverse.com/en-us/news">login event notice</a>,
-    the launch announcements listed on our <a href="/codes/">codes page</a> and
-    <a href="https://petitplanetatlas.com/is-it-gacha/">petitplanetatlas.com</a>; the lead designer's comments from a
-    <a href="https://news.qq.com/rain/a/20261115A0BTZB00">Famitsu interview</a> (Chinese). See
-    <a href="/sources/">all sources</a>.
+    the launch announcements listed on our <a href="/codes/">codes page</a>,
+    <a href="https://meowdb.com/db/petit-planet/free-rewards">meowdb.com's free rewards list</a>, which links the
+    official post behind the celebration gift, and
+    <a href="https://outputlag.com/guides/petit-planet-events-free-rewards/">outputlag.com's events guide</a>; the lead
+    designer's comments from a <a href="https://news.qq.com/rain/a/20261115A0BTZB00">Famitsu interview</a> (Chinese).
+    See <a href="/sources/">all sources</a>.
   </p>
 </Base>
 

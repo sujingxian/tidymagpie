@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { invite } from '../../lib/site';
+import { site, invite } from '../../lib/site';
 import { SKILLS, PLANET_JOBS, LEVEL_LABEL, bestFor, planetHelpers, skillOf, type HelperNeighbor } from '../../lib/helpers';
 
 const ns = invite as unknown as HelperNeighbor[];
@@ -134,7 +134,7 @@ const cell = (n: HelperNeighbor, skill: string) => {
       <tbody>
         {ns.map((n) => (
           <tr>
-            <td><a href={`/neighbors/${n.id}/`}>{n.name}</a>{!n.inFinalBeta && <span class="badge">Not in Final Beta</span>}</td>
+            <td><a href={`/neighbors/${n.id}/`}>{n.name}</a>{!n.inLaunch && <span class="badge">Not in the game yet</span>}</td>
             {SKILLS.map((s) => {
               const c = cell(n, s.id);
               return <td class={`lv-${c.cls}`}>{c.text}</td>;
@@ -174,9 +174,10 @@ const cell = (n: HelperNeighbor, skill: string) => {
       <a href="/neighbors/harpeno/">Harpeno</a>.
     </li>
     <li>
-      <strong>Seasonal neighbors:</strong> Heyu, Medowlyn and Rebella only turned up during the season in the Final
-      Beta. The developers say seasonal neighbors cannot be met once their season ends, though later updates will bring
-      ways to meet them again. If you want one of them, meet them while the season runs.
+      <strong>Seasonal neighbors:</strong> Heyu, Medowlyn and Rebella arrive with the {site.season.name}, which starts
+      on {site.season.starts}. In the Final Beta they only turned up while the season ran. The developers say seasonal
+      neighbors cannot be met once their season ends, though later updates will bring ways to meet them again. If you
+      want one of them, meet them while the season runs.
     </li>
   </ul>
 

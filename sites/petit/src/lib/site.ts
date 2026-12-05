@@ -25,6 +25,10 @@ export function tagZh(tag: string): string | null {
 export const invite = neighbors.filter((n) => n.type === 'invite');
 export const base = neighbors.filter((n) => n.type === 'base');
 
+/** Invite neighbors in the launch lineup, and the ones only seen in earlier tests. */
+export const atLaunch = invite.filter((n) => n.inLaunch);
+export const notYet = invite.filter((n) => !n.inLaunch);
+
 /** Every tag that appears in any liked or disliked list, sorted. */
 export const allTags = [...new Set(invite.flatMap((n) => [...n.liked, ...n.disliked]))].sort((a, b) => a.localeCompare(b));
 
