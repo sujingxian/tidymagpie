@@ -57,7 +57,7 @@ const faqs = [
     id: 'gacha',
     q: 'Is Petit Planet a gacha game?',
     a: 'For cosmetics, yes. Outfits and furniture come from a draw called the Starsea Call. Neighbors are not part of it.',
-    more: 'Our gacha page has the Final Beta rates, the 1-in-10 guarantee, the free calls confirmed for launch and a calculator.',
+    more: 'Our gacha page has the launch rates, which match the Final Beta, the 1-in-10 guarantee, the free calls confirmed for launch and a calculator.',
     link: ['/gacha/', 'Rates and pull calculator'],
     src: [],
   },
@@ -77,11 +77,11 @@ const faqs = [
   },
   {
     id: 'launch-time',
-    q: 'What time does Petit Planet launch?',
-    a: `The date is December 4, 2026, given in UTC+8. The hour had not been announced as of ${site.updated}.`,
-    more: 'December 4 in UTC+8 starts at 16:00 UTC on December 3, so players in the Americas and Europe may be able to start on the evening of December 3 local time, depending on the hour HoYoverse picks.',
-    link: ['/release/', 'Release date and pre-download'],
-    src: [],
+    q: 'What time did Petit Planet launch?',
+    a: 'Servers opened at 09:00 (UTC+8) on December 4, 2026, which was 01:00 UTC.',
+    more: 'That was the evening of December 3 in the Americas (5:00 PM in Los Angeles, 8:00 PM in New York) and the early hours of December 4 in Europe (1:00 AM in London, 2:00 AM in Paris and Berlin).',
+    link: ['/release/', 'Release date and platforms'],
+    src: [['MMOHuts: launch report', 'https://mmohuts.com/news/petit-planet-launches-worldwide-on-pc-and-mobile'], ['petitplanet.guide: release date', 'https://petitplanet.guide/release-date']],
   },
 ] as const;
 
@@ -102,7 +102,7 @@ const schema = {
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <h1>Petit Planet questions, answered</h1>
   <p class="lede">
-    The short answers first, then the detail and where it comes from. Last checked {site.updated}.
+    The short answers first, then the detail and where it comes from. Last updated {site.updated}.
   </p>
 
   <nav aria-label="Questions">

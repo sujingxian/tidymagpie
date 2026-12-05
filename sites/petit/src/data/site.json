@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-05",
   "launchDate": "2026-12-04",
   "preloadDate": "2026-12-01",
   "tagZh": {
@@ -60,6 +60,18 @@
       "expires": "January 3, 2027, 10:00 (UTC+8)"
     },
     {
+      "code": "EB6BZW2FK4YV",
+      "region": "Global (HoYoverse) version",
+      "reward": "Sea Whistle ×1, Lucasprout ×60",
+      "expires": "February 24, 2027, 23:59 (UTC+8)"
+    },
+    {
+      "code": "CUPTPL1204",
+      "region": "Global (HoYoverse) version",
+      "reward": "Quartz ×1, Stone ×10, Dough ×100",
+      "expires": "February 24, 2027, 23:59 (UTC+8)"
+    },
+    {
       "code": "XBGD1204",
       "region": "Mainland China version only",
       "reward": "Curio Sea Whistle ×10",
@@ -71,8 +83,8 @@
       "id": "official",
       "name": "Official Petit Planet website",
       "url": "https://planet.hoyoverse.com/",
-      "use": "The authority. If anything here disagrees with an official notice, the official notice wins.",
-      "checked": "2026-11-17"
+      "use": "The authority. Its launch notices give the seven-day login event and its reward. If anything here disagrees with an official notice, the official notice wins.",
+      "checked": "2026-12-05"
     },
     {
       "id": "game8-stream",
@@ -89,6 +101,27 @@
       "checked": "2026-11-17"
     },
     {
+      "id": "meowdb-codes",
+      "name": "meowdb.com: codes, each linked to the official post it came from",
+      "url": "https://meowdb.com/db/petit-planet/codes",
+      "use": "Codes EB6BZW2FK4YV and CUPTPL1204 with their rewards and expiry, and PTPL1204 still active after launch.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "gamerant-codes",
+      "name": "Game Rant: Petit Planet codes",
+      "url": "https://gamerant.com/petit-planet-redeem-codes-redemption-voucher/",
+      "use": "Second listing of EB6BZW2FK4YV, CUPTPL1204 and PTPL1204, with the same rewards.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "outputlag-codes",
+      "name": "outputlag.com: Petit Planet codes",
+      "url": "https://outputlag.com/codes/petit-planet/",
+      "use": "Third listing of the same codes, with expiry times that match meowdb.com.",
+      "checked": "2026-12-05"
+    },
+    {
       "id": "outerhaven",
       "name": "The Outer Haven: official release date report",
       "url": "https://www.theouterhaven.net/petit-planet-receives-official-release-date/",
@@ -101,6 +134,20 @@
       "url": "https://saiganak.com/news/petit-planet-release-date-announcement/",
       "use": "Pre-download date and pre-registration channels.",
       "checked": "2026-11-17"
+    },
+    {
+      "id": "mmohuts-launch",
+      "name": "MMOHuts: worldwide launch report",
+      "url": "https://mmohuts.com/news/petit-planet-launches-worldwide-on-pc-and-mobile",
+      "use": "Server opening time (09:00 UTC+8 on December 4) and the seven-day login event.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "ppg-release",
+      "name": "petitplanet.guide: release date, citing HoYoverse's launch FAQ",
+      "url": "https://petitplanet.guide/release-date",
+      "use": "Second source for the server opening time.",
+      "checked": "2026-12-05"
     },
     {
       "id": "gamesgg",
@@ -194,6 +241,20 @@
       "checked": "2026-11-30"
     },
     {
+      "id": "meowdb-rates",
+      "name": "meowdb.com: Starsea Call, from the official launch probability notice",
+      "url": "https://meowdb.com/db/petit-planet/starsea-call",
+      "use": "Launch rates and guarantee, the launch banners, and the outfit Miracle pieces at 0.0350% each.",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "ppwnet-rates",
+      "name": "petitplanetwiki.net: Starsea Call, from the official launch probability notice",
+      "url": "https://petitplanetwiki.net/starsea-call/",
+      "use": "Second copy of the launch notice, compared figure by figure with meowdb.com.",
+      "checked": "2026-12-05"
+    },
+    {
       "id": "ppguide-gacha",
       "name": "petitplanetguide.net: gacha guide",
       "url": "https://petitplanetguide.net/news/petit-planet-gacha-guide",
@@ -259,6 +320,10 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-05",
+      "text": "Checked launch facts against the released game. Servers opened at 09:00 (UTC+8) on December 4. The launch Starsea Call notice keeps the Final Beta rates and the 1-in-10 guarantee, and lists the two outfit Miracle pieces at 0.0350% each. Added the codes EB6BZW2FK4YV and CUPTPL1204 and the official details of the seven-day login event. Neighbor, gift and birthday data is still from the Final Beta."
+    },
+    {
       "date": "2026-11-30",
       "text": "Added a neighbor skills comparison (who to bring on Starsea Voyages, who waters crops or clears Wildgrass), a gacha page with a pull calculator, and a questions page on Steam, Switch 2, controllers, multiplayer and AI characters. Neighbor pages now show voyage skills, bond talents and where to meet each one."
     },
@@ -272,13 +337,13 @@
       "source": "Launch code PTPL1204",
       "whistle": "Curio Sea Whistle",
       "count": 10,
-      "note": "Redeem after launch, before January 3, 2027, 10:00 (UTC+8). Global version."
+      "note": "Redeem before January 3, 2027, 10:00 (UTC+8). Global version."
     },
     {
-      "source": "Seven-day login event",
+      "source": "Login event: Seven Cups of Tea Beneath the Boughs",
       "whistle": "Curio Sea Whistle",
       "count": 10,
-      "note": "Log in over the first week."
+      "note": "Log in on seven days in total. The event opens once the Miracle Parade Station story memo is done."
     },
     {
       "source": "Planet growth reward (Luca Arbor level 30)",
