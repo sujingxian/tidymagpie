@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../lib/site';
+
+// The day the opening-time sources were last read, taken from the source list so it cannot drift from it.
+const openingChecked = site.sources.find((s) => s.id === 'mmohuts-launch')!.checked;
 ---
 
 <Base
@@ -67,7 +70,7 @@ import { site } from '../lib/site';
     Sources: server opening time from
     <a href="https://mmohuts.com/news/petit-planet-launches-worldwide-on-pc-and-mobile">MMOHuts</a> and
     <a href="https://petitplanet.guide/release-date">petitplanet.guide</a>, which cites HoYoverse's launch FAQ, checked
-    {site.updated}; season start from the official Launch Update Overview as carried by
+    {openingChecked}; season start from the official Launch Update Overview as carried by
     <a href="https://meowdb.com/db/petit-planet/patch-notes">meowdb.com</a>, and from
     <a href="https://outputlag.com/guides/petit-planet-neighbors/">outputlag.com</a>; launch date and platforms from
     <a href="https://www.theouterhaven.net/petit-planet-receives-official-release-date/">The Outer Haven</a>;
