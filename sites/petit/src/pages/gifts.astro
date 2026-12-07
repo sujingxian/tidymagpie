@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { invite, atLaunch, notYet, allTags, tagZh } from '../lib/site';
+import { invite, atLaunch, notYet, allTags, tagZh, neighborCheck, checkedVersion } from '../lib/site';
 
 const finderData = invite.map((n) => ({ id: n.id, name: n.name, liked: n.liked, disliked: n.disliked }));
 ---
@@ -15,8 +15,11 @@ const finderData = invite.map((n) => ({ id: n.id, name: n.name, liked: n.liked, 
     Holding something and not sure who wants it? Pick its tag to see who likes it and who will refuse it.
   </p>
   <div class="notice">
-    Beta data from the Final Beta (snapshot of October 30, 2026). In-game tags are the final word: if the gift screen
-    shows something different, trust the game and expect this page to catch up.
+    Loved gifts were checked against the released game on {neighborCheck}: two databases that state they read version
+    {checkedVersion} list the same loved gifts as this page for all {atLaunch.length} launch neighbors. Likes and
+    dislikes are still Final Beta data (snapshot of October 30, 2026), because only one of those databases shows tags.
+    In-game tags are the final word: if the gift screen shows something different, trust the game and expect this page
+    to catch up.
   </div>
 
   <h2>Find by tag</h2>
@@ -66,6 +69,17 @@ const finderData = invite.map((n) => ({ id: n.id, name: n.name, liked: n.liked, 
       </tbody>
     </table>
   </div>
+  <p class="small muted">
+    Loved gifts were compared on {neighborCheck} with
+    <a href="https://petitplanetdex.com/guides/neighbors">petitplanetdex.com</a>, whose neighbor pages are marked
+    "Source: Petit Planet 1.0.0", <a href="https://gamesdb.gg/petit-planet/neighbors">gamesdb.gg</a>, which is marked
+    "Updated for v1.0", and
+    <a href="https://game-m.ru/guides/petit-planet-neighbor-gifts-loves-guide/">Game-M's list for version 1.0.0</a>.
+    Two entries changed that day: Dreamy Shellfish &amp; Seafood Platter left Dorjelang's list and Welcoming Pine Seed
+    joined Heyu's. Likes and dislikes are from the Final Beta table at
+    <a href="https://petitplanetgame.wiki/guides/neighbor-gifts/">petitplanetgame.wiki</a>. The
+    <a href="/sources/">sources page</a> lists everything else.
+  </p>
 
   <h2>Tags in Chinese</h2>
   <p>

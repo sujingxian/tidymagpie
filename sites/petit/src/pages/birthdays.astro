@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { neighbors, formatBirthday, monthName } from '../lib/site';
+import { neighbors, formatBirthday, monthName, neighborCheck, checkedVersion } from '../lib/site';
 
 const withBirthday = neighbors.filter((n) => n.birthday);
 const sorted = [...withBirthday].sort((a, b) => a.birthday!.localeCompare(b.birthday!));
@@ -33,8 +33,9 @@ const afterLaunch = [...sorted.filter((n) => n.birthday! >= '12-04'), ...sorted.
   </p>
 
   <div class="notice">
-    Beta data: these dates are from the Final Beta and its source notes that birthdays may be adjusted at launch. If
-    any change, the calendar file is rebuilt, so re-download it after December 4.
+    Checked against the released game on {neighborCheck}: two databases that state they read version {checkedVersion}
+    show the same date as this page for all {withBirthday.length} neighbors listed here. No birthday moved at launch,
+    so a calendar file you downloaded earlier is still right.
   </div>
 
   {months.map((m) => (
@@ -64,7 +65,8 @@ const afterLaunch = [...sorted.filter((n) => n.birthday! >= '12-04'), ...sorted.
     <>
       <h2>No birthday on record</h2>
       <p>
-        {missing.map((n) => n.name).join(', ')}: no source we trust lists a date yet.
+        {missing.map((n, i) => (<>{i > 0 && ', '}<a href={`/neighbors/${n.id}/`}>{n.name}</a></>))}: no date is
+        confirmed by two sources from the released game yet. The neighbor's own page says what each source gives.
       </p>
     </>
   )}
@@ -72,11 +74,12 @@ const afterLaunch = [...sorted.filter((n) => n.birthday! >= '12-04'), ...sorted.
   <p class="small muted">
     Source: <a href="https://petitplanetgame.wiki/wiki/neighbors/">petitplanetgame.wiki neighbor database</a> (Final
     Beta snapshot, October 30, 2026), cross-checked against
-    <a href="https://petitplanetguide.net/neighbors">petitplanetguide.net</a>. For 11 neighbors (Yunguo, Isaki,
-    Dorjelang, Manna, Msafiri, Harpeno, Tika, Heyu, Mobai, Elsasani and Mors) we also compared the date HoYoverse shows
-    beside the cake on its own neighbor card or video, as recorded by
-    <a href="https://meowdb.com/db/petit-planet/neighbors">meowdb.com</a>, on December 6, 2026. All 11 match. Those
-    cards came out before launch, so the dates still count as beta data until a source reads them from the released
-    game.
+    <a href="https://petitplanetguide.net/neighbors">petitplanetguide.net</a>. On {neighborCheck} every date was compared
+    with <a href="https://petitplanetdex.com/guides/neighbors">petitplanetdex.com</a>, whose neighbor pages are marked
+    "Source: Petit Planet 1.0.0", and <a href="https://gamesdb.gg/petit-planet/neighbors">gamesdb.gg</a>, which is
+    marked "Updated for v1.0". All {withBirthday.length} match. For 11 neighbors (Yunguo, Isaki, Dorjelang, Manna,
+    Msafiri, Harpeno, Tika, Heyu, Mobai, Elsasani and Mors) the date is also the one HoYoverse shows beside the cake on
+    its own neighbor card or video, as recorded by
+    <a href="https://meowdb.com/db/petit-planet/neighbors">meowdb.com</a>.
   </p>
 </Base>

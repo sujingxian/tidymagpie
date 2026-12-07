@@ -1,10 +1,14 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "launchDate": "2026-12-04",
   "preloadDate": "2026-12-01",
   "season": {
     "name": "Season of Snowfall",
     "starts": "December 11, 2026 at 06:00 (UTC+8)"
+  },
+  "neighborCheck": {
+    "date": "2026-12-07",
+    "version": "1.0"
   },
   "tagZh": {
     "Farm Decor": "农牧装饰",
@@ -129,8 +133,8 @@
       "id": "official",
       "name": "Official Petit Planet website",
       "url": "https://planet.hoyoverse.com/",
-      "use": "The authority. Its launch notices give the seven-day login event and its reward. If anything here disagrees with an official notice, the official notice wins.",
-      "checked": "2026-12-05"
+      "use": "The authority. Its launch notices give the seven-day login event and its reward, and its home page links the web redemption page. If anything here disagrees with an official notice, the official notice wins.",
+      "checked": "2026-12-07"
     },
     {
       "id": "game8-stream",
@@ -151,7 +155,7 @@
       "name": "meowdb.com: codes, each linked to the official post it came from",
       "url": "https://meowdb.com/db/petit-planet/codes",
       "use": "Codes EB6BZW2FK4YV and CUPTPL1204 with their rewards and expiry, PTPL1204 still active after launch, the end date of PTPL1204COZY and the steps for the web redemption page. It shows PTPL1204COZY with 3 Quartz as well as the Lucasprouts, quoting the creator videos; we show the reward given by the lists that redeemed the code.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-07"
     },
     {
       "id": "gamerant-codes",
@@ -165,21 +169,21 @@
       "name": "outputlag.com: Petit Planet codes",
       "url": "https://outputlag.com/codes/petit-planet/",
       "use": "Third listing of the same codes, with expiry times that match meowdb.com. Lists all eight partner and creator codes as confirmed in game, the three newest on December 5.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-07"
     },
     {
       "id": "screenrant-codes",
       "name": "Screen Rant: active codes (Dec 4, 2026)",
       "url": "https://screenrant.com/petit-planet-all-active-codes/",
       "use": "All five partner and creator codes with their rewards, the web redemption page and the 30 days to claim a reward.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-07"
     },
     {
       "id": "pcgamer-codes",
       "name": "PC Gamer: active codes (Dec 4, 2026)",
       "url": "https://www.pcgamer.com/games/life-sim/petit-planet-codes/",
       "use": "PTPL1204COZY and the address of the official web redemption page.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-07"
     },
     {
       "id": "gop-codes",
@@ -200,14 +204,21 @@
       "name": "GameWith: redemption code list (updated Dec 6, 2026)",
       "url": "https://gamewith.ai/petitplanet/en/articles/redemption-codes",
       "use": "Second listing of PTPL1204WINX, PTPL1204MIRALA and PTPL1204LOOPY with the same rewards as outputlag.com, and end dates for PTPL1204WINX, PTPL1204MIRALA and PTPL1204MUFFIN. Its Japanese edition gives the same rewards and dates.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-07"
     },
     {
       "id": "memu-codes",
       "name": "MEmu Play blog: codes its writers say they tested (updated Dec 6, 2026)",
       "url": "https://www.memuplay.com/blog/petit-planet-codes.html",
       "use": "Second listing of the end dates of PTPL1204WINX, PTPL1204MIRALA and PTPL1204MUFFIN.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "gachafeed-codes",
+      "name": "gachafeed.moe: code tracker (checked Dec 7, 2026)",
+      "url": "https://gachafeed.moe/petitplanet/codes/",
+      "use": "Shows PTPL1204, EB6BZW2FK4YV and CUPTPL1204 as working on December 7, 2026, with no expired codes.",
+      "checked": "2026-12-07"
     },
     {
       "id": "outerhaven",
@@ -242,7 +253,7 @@
       "name": "meowdb.com: patch notes, from the official Launch Update Overview",
       "url": "https://meowdb.com/db/petit-planet/patch-notes",
       "use": "The Season of Snowfall starting on December 11, 2026 at 06:00 (UTC+8), with three seasonal neighbors.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-07"
     },
     {
       "id": "gamesgg",
@@ -283,15 +294,15 @@
       "id": "outputlag-neighbors",
       "name": "outputlag.com: neighbors guide, verified on launch",
       "url": "https://outputlag.com/guides/petit-planet-neighbors/",
-      "use": "The launch lineup of ten invite neighbors and five story neighbors, Frostia and Nerina not being part of it, and Heyu, Medowlyn and Rebella arriving with the Season of Snowfall. It also describes Trixie as the newscaster from the Miracle Parade.",
-      "checked": "2026-12-06"
+      "use": "The launch lineup of ten invite neighbors and five story neighbors, Frostia and Nerina not being part of it, and Heyu, Medowlyn and Rebella arriving with the Season of Snowfall. It also describes Trixie as the newscaster from the Miracle Parade. It says its gift lists come from the betas, and that a refused gift is handed back so you can try again.",
+      "checked": "2026-12-07"
     },
     {
       "id": "powerup-neighbors",
       "name": "Power Up Gaming: neighbors at the global launch (Dec 4, 2026)",
       "url": "https://powerupgaming.co.uk/2026/12/04/petit-planet-neighbors-full-list-gifts-bond-level-guide/",
       "use": "Second listing of the ten launch neighbors, and of visits from bond level 2 and moving in at bond level 3.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-07"
     },
     {
       "id": "pphq-neighbors",
@@ -304,15 +315,50 @@
       "id": "meowdb-neighbors",
       "name": "meowdb.com: neighbor pages, each tied to HoYoverse's own card or video",
       "url": "https://meowdb.com/db/petit-planet/neighbors",
-      "use": "The date shown beside the cake on the official card or video of 11 neighbors (Yunguo, Isaki, Dorjelang, Manna, Msafiri, Harpeno, Tika, Heyu, Mobai, Elsasani and Mors), which matches our birthday every time, and Trixie's title in the Pre-Launch Special Program. These pages were last checked before launch, so this is not a check against the released game.",
-      "checked": "2026-12-06"
+      "use": "The date shown beside the cake on the official card or video of 11 neighbors (Yunguo, Isaki, Dorjelang, Manna, Msafiri, Harpeno, Tika, Heyu, Mobai, Elsasani and Mors), which matches our birthday every time, and Trixie's title in the Pre-Launch Special Program. These pages were last checked before launch, so this is not a check against the released game. Its index gives Harpeno's title on HoYoverse's card as Route Patrol Officer.",
+      "checked": "2026-12-07"
     },
     {
       "id": "gamewith-neighbors-ja",
-      "name": "GameWith (Japanese): neighbor list built on a pre-release build (updated Dec 5, 2026)",
+      "name": "GameWith (Japanese): neighbor list (updated Dec 7, 2026)",
       "url": "https://gamewith.jp/petitplanet/560230",
-      "use": "Trixie's title as newscaster of the Miracle Parade. The page says it is based on a pre-release build and may differ from the released game.",
-      "checked": "2026-12-06"
+      "use": "Trixie's title as newscaster of the Miracle Parade. Its note about a pre-release build is gone, but it does not say which version it reads, and it shows Trixie's birthday as unknown.",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "ppdex-neighbors",
+      "name": "petitplanetdex.com: neighbor pages marked \"Source: Petit Planet 1.0.0\"",
+      "url": "https://petitplanetdex.com/guides/neighbors",
+      "use": "First of two databases that state they read version 1.0 of the released game. Loved gifts, voyage skills and bond talents of the ten launch neighbors, and every birthday. Its liked and disliked tags are the same as ours, a few of them under other names (Fish for Aquatic Creature, Vegetable Dish for Veggie, Multicolored for Multicolor). It gives April 1 for Trixie.",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "gamesdb-neighbors",
+      "name": "gamesdb.gg: Petit Planet database marked \"Updated for v1.0\"",
+      "url": "https://gamesdb.gg/petit-planet/neighbors",
+      "use": "Second database that states it reads version 1.0. Same loved gifts, birthdays, voyage skills and bond talents as petitplanetdex.com. It is the only one of the two that lists the jobs a neighbor struggles with, and it gives Harpeno's title as Route Patrol Officer.",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "gamem-loves",
+      "name": "Game-M: loved gifts in version 1.0.0 (Dec 5, 2026)",
+      "url": "https://game-m.ru/guides/petit-planet-neighbor-gifts-loves-guide/",
+      "use": "Third listing of the loved gifts of the ten launch neighbors, the same as the two databases.",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "gamewith-neighbors-en",
+      "name": "GameWith: neighbor database, English edition",
+      "url": "https://gamewith.ai/petitplanet/en/neighbors",
+      "use": "Same birthdays and loved gifts for the seven invite neighbors it covers, with no statement of the version it reads. It adds two liked tags (Mysterious Dish for Yunguo, Contains Seafood for Dorjelang) that the version 1.0.0 database does not show, so we do not list them.",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "pplanets-bond",
+      "name": "petitplanets.wiki: bond levels guide (Dec 5, 2026)",
+      "url": "https://petitplanets.wiki/guides/petit-planet-bond-levels",
+      "use": "Says a refused gift does not use up the day's gift. It does not say which version it tested, so this stays a known gap and not a fact.",
+      "checked": "2026-12-07"
     },
     {
       "id": "pp101-gifts-zh",
@@ -375,7 +421,7 @@
       "name": "meowdb.com: Starsea Call, from the official launch probability notice",
       "url": "https://meowdb.com/db/petit-planet/starsea-call",
       "use": "Launch rates and guarantee, the launch banners, and the outfit Miracle pieces at 0.0350% each.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-07"
     },
     {
       "id": "ppwnet-rates",
@@ -477,6 +523,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-07",
+      "text": "Fourth launch check. Loved gifts, birthdays, voyage skills and bond talents are now checked against the released game, using two databases that state they read version 1.0. All 16 birthdays match, and so do the bond talents. Two loved gifts changed: Dreamy Shellfish & Seafood Platter is no longer on Dorjelang's list, and Welcoming Pine Seed joins Heyu's. Three neighbors' voyage skills changed: Dorjelang is an Expert at beachcombing, Medowlyn is an Expert at harvesting and keen on bug catching instead of beachcombing, and Heyu has skills listed for the first time. Liked and disliked tags, roles and bond values are still Final Beta data. The launch time, codes and gacha rates were checked again and have not changed."
+    },
     {
       "date": "2026-12-06",
       "text": "Third launch check. Added three more partner and creator codes (PTPL1204WINX, PTPL1204MIRALA and PTPL1204LOOPY) and an end date for PTPL1204MUFFIN. Trixie now has a title, Parade Newscaster, taken from HoYoverse's Pre-Launch Special Program. The birthdays of 11 neighbors match the dates on HoYoverse's own neighbor cards and videos. The launch time, the earlier codes, gacha rates and the launch lineup were checked again and have not changed. Gift and birthday data is still from the Final Beta, because no source has read it from the released game yet."

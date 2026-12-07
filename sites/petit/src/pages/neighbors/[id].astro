@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site, neighbors, formatBirthday, tagZh, crossChecked } from '../../lib/site';
+import { site, neighbors, formatBirthday, tagZh, crossChecked, neighborCheck, checkedVersion } from '../../lib/site';
 import { SKILLS, LEVEL_LABEL, type HelperNeighbor } from '../../lib/helpers';
 
 export function getStaticPaths() {
@@ -12,6 +12,8 @@ const i = neighbors.findIndex((x) => x.id === n.id);
 const prev = neighbors[(i - 1 + neighbors.length) % neighbors.length];
 const next = neighbors[(i + 1) % neighbors.length];
 const isInvite = n.type === 'invite';
+// The ten neighbors whose loved gifts, skills and talents were compared with the released game.
+const launchInvite = isInvite && n.inLaunch;
 const checked = crossChecked(n);
 const h = n as unknown as HelperNeighbor;
 const order = { expert: 0, enthusiast: 1, struggles: 2 } as const;
@@ -24,7 +26,7 @@ const title = isInvite
 const description = !isInvite
   ? `${n.name} is one of the story neighbors in Petit Planet. Role, birthday and what is known so far, with sources.`
   : n.inLaunch
-    ? `What to give ${n.name} in Petit Planet (${n.loved.length} loved gifts, likes and dislikes), what ${n.name} is good at on Starsea Voyages, bond talents, where to meet and birthday. Final Beta data with sources.`
+    ? `What to give ${n.name} in Petit Planet (${n.loved.length} loved gifts, likes and dislikes), what ${n.name} is good at on Starsea Voyages, bond talents, where to meet and birthday. Loved gifts, skills and birthday are checked against the released game.`
     : `${n.name} appeared in earlier Petit Planet tests and is not in the game at launch. What those tests showed: ${n.loved.length} loved gifts, likes, role and birthday, with sources.`;
 ---
 
@@ -75,6 +77,20 @@ const description = !isInvite
     )}
   </dl>
 
+  {launchInvite && (
+    <p class="small muted">
+      Checked against the released game (version {checkedVersion}) on {neighborCheck}: loved gifts, Expert and
+      Enthusiast voyage skills, bond talents and birthday. Likes, dislikes, jobs marked Struggles and the role are
+      still Final Beta data.
+    </p>
+  )}
+  {!isInvite && n.birthday && (
+    <p class="small muted">
+      Birthday checked against the released game (version {checkedVersion}) on {neighborCheck}. The role is still
+      Final Beta data.
+    </p>
+  )}
+
   {isInvite && (
     <>
       <h2>Starsea Voyage skills</h2>
@@ -104,6 +120,8 @@ const description = !isInvite
             </li>
           ))}
         </ul>
+      ) : launchInvite ? (
+        <p>The two version {checkedVersion} databases we checked list no talent of {n.name}'s own.</p>
       ) : (
         <p>No bond talents are documented yet.</p>
       )}
@@ -126,9 +144,12 @@ const description = !isInvite
       <h2>Loved gifts</h2>
       <p>
         Loved gifts give the most bond.
+        {launchInvite && ` This list matches the released game (version ${checkedVersion}), checked on ${neighborCheck}.`}
         {checked > 0
           ? ` ${checked} of ${n.loved.length} ${checked === 1 ? 'is' : 'are'} cross-checked: listed independently by an English source and a Chinese-language source.`
-          : ' None of these has a second, independent listing yet, so treat them as single-source.'}
+          : launchInvite
+            ? ' None of them has a Chinese-language listing yet, so no Chinese names are shown.'
+            : ' None of these has a second, independent listing yet, so treat them as single-source.'}
       </p>
       <ul class="chips">
         {n.loved.map((item) => (
@@ -194,7 +215,16 @@ const description = !isInvite
     )}
     {' '}at petitplanetgame.wiki (Final Beta snapshot, October 30, 2026); voyage skills and bond talents checked
     against <a href="https://www.petitplanet-wiki.wiki/characters/Petit-Planet-all-neighbors">petitplanet-wiki.wiki</a>
-    and <a href="https://petitplanet.wiki/Neighbor">petitplanet.wiki</a>. Chinese names and tags come from
+    and <a href="https://petitplanet.wiki/Neighbor">petitplanet.wiki</a>.
+    {(launchInvite || (!isInvite && n.birthday)) && (
+      <>
+        {' '}Compared on {neighborCheck} with
+        <a href="https://petitplanetdex.com/guides/neighbors">petitplanetdex.com</a> and
+        <a href="https://gamesdb.gg/petit-planet/neighbors">gamesdb.gg</a>, two databases that state they read version
+        {checkedVersion} of the released game.
+      </>
+    )}
+    {' '}Chinese names and tags come from
     Chinese-language sources, and the launch lineup, the season start and the bond levels for visits and moving in
     from launch guides. All of them are listed on the <a href="/sources/">sources page</a>.
   </p>

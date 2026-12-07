@@ -17,6 +17,19 @@ export function monthName(m: number): string {
   return MONTHS[m - 1];
 }
 
+/** "December 7, 2026" from "2026-12-07". */
+export function formatDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+}
+
+/**
+ * The day loved gifts, birthdays, voyage skills and bond talents were last compared with sources that state they
+ * read the released game, and the game version those sources name. Pages quote both so the wording cannot drift.
+ */
+export const neighborCheck = formatDate(site.neighborCheck.date);
+export const checkedVersion = site.neighborCheck.version;
+
 /** Chinese name for a gift tag when a Chinese-language source confirms it, else null. */
 export function tagZh(tag: string): string | null {
   return (site.tagZh as Record<string, string>)[tag] ?? null;

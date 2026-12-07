@@ -161,10 +161,6 @@
       {
         "en": "Cloudherder's Hatmaking Chest",
         "zh": "牧流云制帽箱"
-      },
-      {
-        "en": "Dreamy Shellfish & Seafood Platter",
-        "zh": null
       }
     ],
     "liked": [
@@ -179,7 +175,7 @@
       "Beetle",
       "Metal"
     ],
-    "note": "An older Chinese-language list from an earlier test gave his dislike as insects in general. Final Beta data narrows it to beetles, so that is what we list.",
+    "note": "An older Chinese-language list from an earlier test gave his dislike as insects in general. Final Beta data narrows it to beetles, so that is what we list. Final Beta lists also gave Dreamy Shellfish & Seafood Platter as a loved gift. The version 1.0 lists we checked on December 7, 2026 leave it out, so we removed it.",
     "season": "standard",
     "voyage": [
       {
@@ -194,9 +190,8 @@
       },
       {
         "skill": "beachcombing",
-        "level": "enthusiast",
-        "agree": false,
-        "other": "expert"
+        "level": "expert",
+        "agree": true
       },
       {
         "skill": "bugs",
@@ -210,7 +205,7 @@
         "level": 2,
         "name": "Hatmaker's Lucky Hat",
         "effect": "Buy one Hat Box from Dorjelang each day.",
-        "agree": false
+        "agree": true
       },
       {
         "level": 4,
@@ -406,7 +401,7 @@
       "Laptop",
       "Glass"
     ],
-    "note": "Her birthday falls three days after launch, so it is the first neighbor birthday most players will see.",
+    "note": "Her birthday falls three days after launch, so it is the first neighbor birthday most players will see. HoYoverse's neighbor card for her, as recorded by meowdb.com, gives the title Route Patrol Officer, and so does gamesdb.gg, a database updated for version 1.0. Final Beta lists and most guides say Starsea Patrol Officer, which is what we show until a second source from the released game settles it.",
     "season": "standard",
     "voyage": [
       {
@@ -492,8 +487,7 @@
       {
         "skill": "harvesting",
         "level": "expert",
-        "agree": false,
-        "other": "enthusiast"
+        "agree": true
       },
       {
         "skill": "fishing",
@@ -629,17 +623,17 @@
     "season": "seasonal",
     "voyage": [
       {
-        "skill": "beachcombing",
-        "level": "enthusiast",
-        "agree": true
-      },
-      {
         "skill": "harvesting",
-        "level": "enthusiast",
+        "level": "expert",
         "agree": true
       },
       {
         "skill": "woodcutting",
+        "level": "enthusiast",
+        "agree": true
+      },
+      {
+        "skill": "bugs",
         "level": "enthusiast",
         "agree": true
       }
@@ -677,6 +671,10 @@
       {
         "en": "Leisurely Pause Tea Stove",
         "zh": null
+      },
+      {
+        "en": "Welcoming Pine Seed",
+        "zh": null
       }
     ],
     "liked": [
@@ -690,10 +688,26 @@
       "Contains Fish",
       "Contains Seafood"
     ],
-    "note": "",
+    "note": "Welcoming Pine Seed joined the loved gifts on December 7, 2026: the version 1.0 lists include it, and our Final Beta source did not. One of the two version 1.0 databases also says Heyu struggles with fishing, bug catching and beachcombing. The other does not list weaknesses, so they are not shown above yet.",
     "season": "seasonal",
-    "voyage": [],
-    "voyageNote": "Our two sources give different skill lists for Heyu (one says mining, woodcutting and harvesting, the other bug catching and fishing), so we list none until a source from the released game settles it.",
+    "voyage": [
+      {
+        "skill": "harvesting",
+        "level": "expert",
+        "agree": true
+      },
+      {
+        "skill": "mining",
+        "level": "enthusiast",
+        "agree": true
+      },
+      {
+        "skill": "woodcutting",
+        "level": "enthusiast",
+        "agree": true
+      }
+    ],
+    "voyageNote": "",
     "talents": [],
     "meet": "Seasonal: Heyu arrives with the Season of Snowfall, which starts on December 11, 2026 at 06:00 (UTC+8). In the Final Beta Heyu appeared in Hexia zone H84 while the season ran."
   },
@@ -877,7 +891,7 @@
     "loved": [],
     "liked": [],
     "disliked": [],
-    "note": "HoYoverse's Pre-Launch Special Program gives her the title Parade Newscaster from the Miracle Parade, as recorded by meowdb.com, and a launch guide and GameWith's Japanese neighbor list describe her the same way. Her birthday is not settled: two lists give April 1 and others mark it as unknown, so none is shown until a source reads it from the released game.",
+    "note": "HoYoverse's Pre-Launch Special Program gives her the title Parade Newscaster from the Miracle Parade, as recorded by meowdb.com, and a launch guide and GameWith's Japanese neighbor list describe her the same way. Her birthday is not settled: one database that reads version 1.0 gives April 1, as do two other lists, while GameWith's Japanese list, updated on December 7, 2026, shows it as unknown. No date is shown until a second source from the released game agrees.",
     "season": null,
     "voyage": [],
     "voyageNote": "",

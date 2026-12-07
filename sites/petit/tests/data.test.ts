@@ -24,6 +24,22 @@ test('every neighbor says whether it is in the launch lineup', () => {
   assert.ok(site.season.name && site.season.starts);
 });
 
+test('the released-game check is dated, and the launch neighbors carry the fields it covers', () => {
+  assert.match(site.neighborCheck.date, ISO);
+  assert.ok(site.neighborCheck.date <= site.updated, 'the check is dated after the last update');
+  assert.ok(site.neighborCheck.version);
+  // The pages say these fields were compared with the released game for every invite neighbor in the lineup.
+  for (const n of neighbors.filter((n) => n.type === 'invite' && n.inLaunch)) {
+    assert.ok(n.loved.length > 0, `${n.id}: loved gifts`);
+    assert.ok(n.birthday, `${n.id}: birthday`);
+    assert.ok(n.voyage.some((v: any) => v.level !== 'struggles'), `${n.id}: voyage skills`);
+    // Expert and Enthusiast skills and bond talents are settled by that check, so none may still be marked as
+    // resting on one source. Only "Struggles" entries can be.
+    for (const v of n.voyage) if (v.level !== 'struggles') assert.equal(v.agree, true, `${n.id}: ${v.skill}`);
+    for (const t of n.talents) assert.equal(t.agree, true, `${n.id}: ${t.name}`);
+  }
+});
+
 test('codes are unique and well formed', () => {
   const all = [...site.codes, ...site.partnerCodes];
   assert.equal(new Set(all.map((c) => c.code)).size, all.length, 'a code is listed twice');

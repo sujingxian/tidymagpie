@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../lib/site';
+import { site, neighborCheck } from '../lib/site';
 
 const sections = [
   {
@@ -26,7 +26,7 @@ const sections = [
     items: [
       { id: 'daily-gift', text: 'Give each invited neighbor one gift a day. It is the steadiest way to raise bond.', src: 'One gift per neighbor per day in the Final Beta, reset on server time.' },
       { id: 'tags', text: 'Check a gift’s tags before handing it over. A disliked gift is refused and wastes the day.', src: 'Use the gift finder to look up any tag.' },
-      { id: 'harpeno', text: 'Plan something for Harpeno on December 7 and Mors on December 8, the first two birthdays after launch.', src: 'Beta dates. Check the birthday page after launch in case they moved.' },
+      { id: 'harpeno', text: 'Plan something for Harpeno on December 7 and Mors on December 8, the first two birthdays after launch.', src: `Both dates match the released game, checked on ${neighborCheck}.` },
       { id: 'season', text: 'From December 11, look out for Heyu, Medowlyn and Rebella on your voyages. They are seasonal neighbors who arrive with the Season of Snowfall.', src: 'The season starts on December 11, 2026 at 06:00 (UTC+8).' },
       { id: 'expiry', text: 'If you have not redeemed PTPL1204 yet, do it before January 3, 2027.', src: 'Deadline is 10:00 (UTC+8) that day.' },
     ],

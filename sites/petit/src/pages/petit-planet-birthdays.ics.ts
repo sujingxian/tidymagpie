@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
       `DTSTART;VALUE=DATE:2026${m}${d}`,
       'RRULE:FREQ=YEARLY',
       `SUMMARY:${n.name}'s birthday (Petit Planet)`,
-      `DESCRIPTION:Beta data\\, may change at launch. https://petit.tidymagpie.com/neighbors/${n.id}/`,
+      `DESCRIPTION:Checked against the released game on ${site.neighborCheck.date}. https://petit.tidymagpie.com/neighbors/${n.id}/`,
       'TRANSP:TRANSPARENT',
       'END:VEVENT',
     );

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site, invite } from '../../lib/site';
+import { site, invite, atLaunch, neighborCheck, checkedVersion } from '../../lib/site';
 import { SKILLS, PLANET_JOBS, LEVEL_LABEL, bestFor, planetHelpers, skillOf, type HelperNeighbor } from '../../lib/helpers';
 
 const ns = invite as unknown as HelperNeighbor[];
@@ -9,15 +9,16 @@ const byId = Object.fromEntries(invite.map((n) => [n.id, n]));
 const seasonLabel = (s: string | null) =>
   s === 'seasonal' ? 'Seasonal' : s === 'disputed' ? 'Sources differ' : s === 'standard' ? 'Standard' : 'Unknown';
 
-// Every place where our two sources disagree, listed under the table.
+// Every entry our two Final Beta sources did not both list, shown under the table. Expert and Enthusiast skills
+// of the launch neighbors are settled by the released-game check, so only "Struggles" entries can end up here.
 const disagreements = ns.flatMap((n) =>
   n.voyage
     .filter((v) => !v.agree)
     .map((v) => {
       const label = SKILLS.find((s) => s.id === v.skill)!.label.toLowerCase();
       return v.other
-        ? `${n.name}, ${label}: ${LEVEL_LABEL[v.level]} in one source, ${LEVEL_LABEL[v.other]} in the other. We show ${LEVEL_LABEL[v.level]}.`
-        : `${n.name}, ${label}: ${LEVEL_LABEL[v.level]} in one source; the other does not list it.`;
+        ? `${n.name}, ${label}: ${LEVEL_LABEL[v.level]} in one Final Beta source, ${LEVEL_LABEL[v.other]} in the other. We show ${LEVEL_LABEL[v.level]}.`
+        : `${n.name}, ${label}: ${LEVEL_LABEL[v.level]} in one Final Beta source; the other does not list it.`;
     }),
 );
 
@@ -46,7 +47,7 @@ const cell = (n: HelperNeighbor, skill: string) => {
 
 <Base
   title="Petit Planet Neighbor Skills: Who to Bring on Starsea Voyages and Who Helps on Your Planet"
-  description="Which Petit Planet neighbor is best at mining, woodcutting, fishing, bug catching, beachcombing and harvesting, which ones water crops or clear Wildgrass, and where to meet each. Final Beta data, checked against a second source."
+  description="Which Petit Planet neighbor is best at mining, woodcutting, fishing, bug catching, beachcombing and harvesting, which ones water crops or clear Wildgrass, and where to meet each. Skills and bond talents are checked against the released game."
   path="/neighbors/helpers/"
 >
   <p class="small"><a href="/neighbors/">All neighbors</a></p>
@@ -57,9 +58,10 @@ const cell = (n: HelperNeighbor, skill: string) => {
     Pick a job to see who to bring.
   </p>
   <div class="notice">
-    Beta data from the Final Beta (snapshot of October 30, 2026), compared between two independent fan databases. Where
-    they disagree, the entry is marked with * and explained below the table. Everything gets checked again in launch
-    week.
+    Checked against the released game on {neighborCheck}: two databases that state they read version {checkedVersion}
+    give the same Expert and Enthusiast skills and the same bond talents as this page for all {atLaunch.length} launch
+    neighbors. Dorjelang, Medowlyn and Heyu changed that day. Jobs marked Struggles are still Final Beta data, with a *
+    where only one of our Final Beta sources lists them. The notes below the table have the details.
   </div>
 
   <h2>Pick a job</h2>
@@ -148,8 +150,21 @@ const cell = (n: HelperNeighbor, skill: string) => {
 
   <h3>Where the sources disagree (*)</h3>
   <ul class="small">
+    <li>
+      Changed on {neighborCheck} to follow version {checkedVersion}: Dorjelang's beachcombing went from Enthusiast to
+      Expert, Medowlyn's harvesting went from Enthusiast to Expert and her third skill is bug catching and not
+      beachcombing, and Heyu has skills listed for the first time, because our Final Beta sources gave two different
+      lists.
+    </li>
     {disagreements.map((d) => <li>{d}</li>)}
-    <li>Dorjelang's level 2 talent, Hatmaker's Lucky Hat (one Hat Box a day), is listed by one source only.</li>
+    <li>
+      Only one of the two version {checkedVersion} databases, gamesdb.gg, shows weaknesses. It lists every job marked
+      Struggles in the table.
+    </li>
+    <li>
+      Heyu: the same database says Heyu struggles with fishing, bug catching and beachcombing. Those are not in the
+      table until a second source from the released game agrees.
+    </li>
     {ns.filter((n) => n.voyageNote).map((n) => <li>{n.name}: {n.voyageNote}</li>)}
   </ul>
 
@@ -193,6 +208,10 @@ const cell = (n: HelperNeighbor, skill: string) => {
     (Final Beta, October 30, 2026), checked against the
     <a href="https://www.petitplanet-wiki.wiki/characters/Petit-Planet-all-neighbors">neighbor skills list at
     petitplanet-wiki.wiki</a> and the community wiki at <a href="https://petitplanet.wiki/Neighbor">petitplanet.wiki</a>.
+    On {neighborCheck} every skill and talent was compared with
+    <a href="https://petitplanetdex.com/guides/neighbors">petitplanetdex.com</a>, whose neighbor pages are marked
+    "Source: Petit Planet 1.0.0", and <a href="https://gamesdb.gg/petit-planet/neighbors">gamesdb.gg</a>, which is
+    marked "Updated for v1.0".
     Up to two companions per voyage is reported by
     <a href="https://techwiser.com/petit-planet-starsea-voyage/">TechWiser</a> and by
     <a href="https://www.sdxdjq.com/204529.html">a Chinese-language guide</a>. The developers' note on seasonal
