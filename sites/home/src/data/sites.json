@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "sites": [
     {
       "slug": "petit",
@@ -7,7 +7,7 @@
       "url": "https://petit.tidymagpie.com/",
       "subject": "For Petit Planet, the life sim from HoYoverse that launched on 4 December 2026 for PC, iOS and Android.",
       "inside": "All 17 known neighbors with what they are good at and what they like, a gift finder, gacha rates with a pull calculator, answers on platforms and multiplayer, a birthday calendar, launch codes and a checklist for launch day.",
-      "status": "The launch time, codes, gacha rates and the launch lineup of neighbors are checked against the released game, and so are the neighbors' loved gifts, birthdays, skills and bond talents. Liked and disliked gift tags and bond values are still from the final beta until they can be checked too.",
+      "status": "The launch time, codes, gacha rates and the launch lineup of neighbors are checked against the released game, and so are the neighbors' loved gifts, birthdays, skills and bond talents and the limit of one gift a day. Liked and disliked gift tags, neighbor roles and bond values are still from the final beta until they can be checked too.",
       "opened": "2026-11-17"
     },
     {

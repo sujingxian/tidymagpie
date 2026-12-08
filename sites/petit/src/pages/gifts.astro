@@ -15,11 +15,11 @@ const finderData = invite.map((n) => ({ id: n.id, name: n.name, liked: n.liked, 
     Holding something and not sure who wants it? Pick its tag to see who likes it and who will refuse it.
   </p>
   <div class="notice">
-    Loved gifts were checked against the released game on {neighborCheck}: two databases that state they read version
-    {checkedVersion} list the same loved gifts as this page for all {atLaunch.length} launch neighbors. Likes and
-    dislikes are still Final Beta data (snapshot of October 30, 2026), because only one of those databases shows tags.
-    In-game tags are the final word: if the gift screen shows something different, trust the game and expect this page
-    to catch up.
+    Loved gifts were checked against the released game on {neighborCheck}: gamesdb.gg, a database marked "Updated for
+    v1.0", and Game-M's list for version 1.0.0 give the same loved gifts as this page for all {atLaunch.length} launch
+    neighbors. Likes and dislikes are still Final Beta data (snapshot of October 30, 2026), because no source that
+    reads the released game lists them in full yet. In-game tags are the final word: if the gift screen shows
+    something different, trust the game and expect this page to catch up.
   </div>
 
   <h2>Find by tag</h2>
@@ -34,18 +34,33 @@ const finderData = invite.map((n) => ({ id: n.id, name: n.name, liked: n.liked, 
     <p class="muted">Pick a tag above.</p>
   </div>
 
-  <h2>How gifting worked in the Final Beta</h2>
+  <h2>How gifting works</h2>
   <ul>
-    <li>One gift per neighbor per day. The day resets on server time, not your local midnight.</li>
-    <li>A loved gift gave 2 to 4 bond, depending on the item.</li>
-    <li>A gift with a liked tag gave 1 to 2 bond. A neutral gift gave 1.</li>
-    <li>A disliked gift was refused and gave nothing. It did not lower bond.</li>
-    <li>An item from Glenn's Goods that a neighbor asked for in chat gave 4 bond.</li>
+    <li>
+      One gift per neighbor per day. Checked against the released game on December 8, 2026. The day resets on server
+      time, not your local midnight.
+    </li>
+    <li>In the Final Beta a loved gift gave 2 to 4 bond, depending on the item.</li>
+    <li>In the Final Beta a gift with a liked tag gave 1 to 2 bond, and a neutral gift gave 1.</li>
+    <li>In the Final Beta a disliked gift was refused and gave nothing. It did not lower bond.</li>
+    <li>In the Final Beta an item from Glenn's Goods that a neighbor asked for in chat gave 4 bond.</li>
   </ul>
   <p class="small muted">
-    These values are reported by Final Beta testers and collected at
+    The limit of one gift a day is given for the released game by
+    <a href="https://outputlag.com/guides/petit-planet-gift-guide/">outputlag.com's gift guide</a>, which is verified on
+    the launch version, and by
+    <a href="https://powerupgaming.co.uk/2026/12/04/petit-planet-neighbors-full-list-gifts-bond-level-guide/">Power Up Gaming's launch guide</a>.
+    The bond values are reported by Final Beta testers and collected at
     <a href="https://petitplanetgame.wiki/guides/neighbor-gifts/">petitplanetgame.wiki</a>. We have not verified them
-    ourselves, and a Chinese-language guide we checked says exact bond gains were still unconfirmed in its test.
+    ourselves, no source has published them for the released game, and a Chinese-language guide we checked says exact
+    bond gains were still unconfirmed in its test.
+  </p>
+  <p class="small muted">
+    Guides disagree on whether a refused gift uses up that neighbor's gift for the day. Final Beta reports say it does,
+    and so does outputlag.com's gift guide. The older
+    <a href="https://outputlag.com/guides/petit-planet-neighbors/">neighbors guide at outputlag.com</a> and
+    <a href="https://petitplanets.wiki/guides/petit-planet-bond-levels">petitplanets.wiki</a> say the gift is handed
+    back and you can try again. Until that is settled, check the tags first.
   </p>
 
   <h2>Full gift table</h2>
@@ -71,14 +86,17 @@ const finderData = invite.map((n) => ({ id: n.id, name: n.name, liked: n.liked, 
   </div>
   <p class="small muted">
     Loved gifts were compared on {neighborCheck} with
+    <a href="https://gamesdb.gg/petit-planet/neighbors">gamesdb.gg</a>, which is marked "Updated for v1.0",
+    <a href="https://game-m.ru/guides/petit-planet-neighbor-gifts-loves-guide/">Game-M's list for version 1.0.0</a> and
     <a href="https://petitplanetdex.com/guides/neighbors">petitplanetdex.com</a>, whose neighbor pages are marked
-    "Source: Petit Planet 1.0.0", <a href="https://gamesdb.gg/petit-planet/neighbors">gamesdb.gg</a>, which is marked
-    "Updated for v1.0", and
-    <a href="https://game-m.ru/guides/petit-planet-neighbor-gifts-loves-guide/">Game-M's list for version 1.0.0</a>.
+    "Source: Petit Planet 1.0.0" but which says community guides and screenshots supplement its gift preferences.
     Two entries changed that day: Dreamy Shellfish &amp; Seafood Platter left Dorjelang's list and Welcoming Pine Seed
-    joined Heyu's. Likes and dislikes are from the Final Beta table at
-    <a href="https://petitplanetgame.wiki/guides/neighbor-gifts/">petitplanetgame.wiki</a>. The
-    <a href="/sources/">sources page</a> lists everything else.
+    joined Heyu's. On December 8, 2026 Snowcone Plushie joined the loved gifts of Frostia, who is not in the game
+    yet: the first two of those sources list it. Likes and dislikes are from the Final Beta table at
+    <a href="https://petitplanetgame.wiki/guides/neighbor-gifts/">petitplanetgame.wiki</a>. They may be incomplete
+    for the released game: outputlag.com's gift guide says Yunguo's profile has six like slots, and GameWith lists a
+    sixth like for Yunguo (Mysterious Dish) and a seventh for Dorjelang (Contains Seafood) that no second source
+    confirms. The <a href="/sources/">sources page</a> lists everything else.
   </p>
 
   <h2>Tags in Chinese</h2>

@@ -27,7 +27,7 @@ const description = !isInvite
   ? `${n.name} is one of the story neighbors in Petit Planet. Role, birthday and what is known so far, with sources.`
   : n.inLaunch
     ? `What to give ${n.name} in Petit Planet (${n.loved.length} loved gifts, likes and dislikes), what ${n.name} is good at on Starsea Voyages, bond talents, where to meet and birthday. Loved gifts, skills and birthday are checked against the released game.`
-    : `${n.name} appeared in earlier Petit Planet tests and is not in the game at launch. What those tests showed: ${n.loved.length} loved gifts, likes, role and birthday, with sources.`;
+    : `${n.name} appeared in earlier Petit Planet tests and is not in the game at launch. What is known so far: ${n.loved.length} loved gifts, likes, role and birthday, with sources.`;
 ---
 
 <Base title={title} description={description} path={`/neighbors/${n.id}/`}>
@@ -48,7 +48,7 @@ const description = !isInvite
     <div class="notice">
       {n.name} is not in the game at launch. Launch guides checked on December 5, 2026 list ten invite neighbors, and
       {n.name} is not one of them. {n.name} was not playable in the Final Beta either, so the details below come from
-      earlier tests and are the most likely on this site to change.
+      earlier tests, except where the notes say otherwise, and are the most likely on this site to change.
     </div>
   )}
 
@@ -193,8 +193,10 @@ const description = !isInvite
     <>
       <h2>Gifts</h2>
       <p>
-        Story neighbors had no gift or bond system in the Final Beta, so there is nothing to optimise here yet. If that
-        changes at launch, this page will say so.
+        Story neighbors have no bond system, so there are no gifts to plan here. That was so in the Final Beta, and
+        launch guides checked on December 8, 2026 say the same of the released game: Power Up Gaming says the five
+        story neighbors have no bond system, and outputlag.com's gift guide says Mors is not a neighbor you can gift
+        for bond.
       </p>
     </>
   )}
@@ -219,9 +221,23 @@ const description = !isInvite
     {(launchInvite || (!isInvite && n.birthday)) && (
       <>
         {' '}Compared on {neighborCheck} with
-        <a href="https://petitplanetdex.com/guides/neighbors">petitplanetdex.com</a> and
-        <a href="https://gamesdb.gg/petit-planet/neighbors">gamesdb.gg</a>, two databases that state they read version
-        {checkedVersion} of the released game.
+        <a href="https://gamesdb.gg/petit-planet/neighbors">gamesdb.gg</a>, a database marked "Updated for v1.0", and
+        <a href="https://petitplanetdex.com/guides/neighbors">petitplanetdex.com</a>, which says it takes birthdays and
+        bond milestones from the version 1.0.0 game files.
+        {launchInvite && (
+          <>
+            {' '}Loved gifts were also compared with
+            <a href="https://game-m.ru/guides/petit-planet-neighbor-gifts-loves-guide/">Game-M's list for version 1.0.0</a>.
+          </>
+        )}
+      </>
+    )}
+    {!isInvite && (
+      <>
+        {' '}Story neighbors having no bond system is from
+        <a href="https://powerupgaming.co.uk/2026/12/04/petit-planet-neighbors-full-list-gifts-bond-level-guide/">Power Up Gaming's launch guide</a>
+        {' '}and <a href="https://outputlag.com/guides/petit-planet-gift-guide/">outputlag.com's gift guide</a>, which is
+        verified on the launch version.
       </>
     )}
     {' '}Chinese names and tags come from

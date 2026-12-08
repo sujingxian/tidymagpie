@@ -38,7 +38,7 @@
       "Black",
       "Plastic"
     ],
-    "note": "",
+    "note": "The gift guide at outputlag.com, which is verified on the launch version, says her profile has six like slots. That is one more than the five likes listed here, which are from the Final Beta. GameWith shows Mysterious Dish as a sixth like, but no second source names it, so it is not listed yet.",
     "season": "standard",
     "voyage": [
       {
@@ -175,7 +175,7 @@
       "Beetle",
       "Metal"
     ],
-    "note": "An older Chinese-language list from an earlier test gave his dislike as insects in general. Final Beta data narrows it to beetles, so that is what we list. Final Beta lists also gave Dreamy Shellfish & Seafood Platter as a loved gift. The version 1.0 lists we checked on December 7, 2026 leave it out, so we removed it.",
+    "note": "An older Chinese-language list from an earlier test gave his dislike as insects in general. Final Beta data narrows it to beetles, so that is what we list. Final Beta lists also gave Dreamy Shellfish & Seafood Platter as a loved gift. The version 1.0 lists we checked on December 7, 2026 leave it out, so we removed it. GameWith alone shows a seventh like, Contains Seafood. It is not listed until a second source agrees.",
     "season": "standard",
     "voyage": [
       {
@@ -401,7 +401,7 @@
       "Laptop",
       "Glass"
     ],
-    "note": "Her birthday falls three days after launch, so it is the first neighbor birthday most players will see. HoYoverse's neighbor card for her, as recorded by meowdb.com, gives the title Route Patrol Officer, and so does gamesdb.gg, a database updated for version 1.0. Final Beta lists and most guides say Starsea Patrol Officer, which is what we show until a second source from the released game settles it.",
+    "note": "Her birthday falls three days after launch, so it is the first neighbor birthday most players will see. Her title differs between sources. HoYoverse's neighbor card for her, as recorded by meowdb.com, says Route Patrol Officer, and so does gamesdb.gg, a database updated for version 1.0. The profile on the official website, as read by petitplanethq.com on November 23, 2026, says Starsea Patrol Officer, as do Final Beta lists and most launch guides, and the title on GameWith's Japanese page translates the same way. We show Starsea Patrol Officer until a second source from the released game settles it.",
     "season": "standard",
     "voyage": [
       {
@@ -688,7 +688,7 @@
       "Contains Fish",
       "Contains Seafood"
     ],
-    "note": "Welcoming Pine Seed joined the loved gifts on December 7, 2026: the version 1.0 lists include it, and our Final Beta source did not. One of the two version 1.0 databases also says Heyu struggles with fishing, bug catching and beachcombing. The other does not list weaknesses, so they are not shown above yet.",
+    "note": "Welcoming Pine Seed joined the loved gifts on December 7, 2026: the version 1.0 lists include it, and our Final Beta source did not. The page for Heyu at meowdb.com, checked that same day, lists the other three only. One of the two version 1.0 databases also says Heyu struggles with fishing, bug catching and beachcombing. The other does not list weaknesses, so they are not shown above yet.",
     "season": "seasonal",
     "voyage": [
       {
@@ -733,6 +733,10 @@
       {
         "en": "Glistening Fruit Pie",
         "zh": null
+      },
+      {
+        "en": "Snowcone Plushie",
+        "zh": null
       }
     ],
     "liked": [
@@ -742,7 +746,7 @@
       "Purple"
     ],
     "disliked": [],
-    "note": "Not in the game at launch, and not playable in the Final Beta: her data comes from earlier tests. An older Chinese list also gave dislikes (shore creatures and pineapple), but no Final Beta source repeats them, so we leave them out.",
+    "note": "Not in the game at launch, and not playable in the Final Beta: her data comes from earlier tests. Snowcone Plushie joined the loved gifts on December 8, 2026: gamesdb.gg and Game-M, which both read version 1.0, list it along with the other three. An older Chinese list also gave dislikes (shore creatures and pineapple). Game Rant and petitplanetdex.com now show the same two, but neither counts as a reading of the released game, so we still leave them out.",
     "season": null,
     "voyage": [],
     "voyageNote": "Not playable in the Final Beta or at launch, so no skills are listed.",
