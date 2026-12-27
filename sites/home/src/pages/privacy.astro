@@ -31,12 +31,12 @@ import { BRAND, sites, updated, longDate } from '../lib/site';
         <a href="https://www.cloudflare.com/web-analytics/">Cloudflare's description of Web Analytics</a>.
       </p>
 
-      <h2>The other {BRAND} sites</h2>
-      <p>
+      {sites.length > 0 && <h2>The other {BRAND} sites</h2>}
+      <p hidden={sites.length === 0}>
         Each site has its own privacy page, because each does slightly different things. Trackers and checklists save
         your progress in your browser's local storage and it is never sent to us.
       </p>
-      <ul>
+      <ul hidden={sites.length === 0}>
         {sites.map((s) => (
           <li><a href={`${s.url}privacy/`}>Privacy on {s.name}</a></li>
         ))}

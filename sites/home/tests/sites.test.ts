@@ -10,7 +10,6 @@ const data = JSON.parse(readFileSync(here('../src/data/sites.json'), 'utf8'));
 const sites: Array<Record<string, string>> = data.sites;
 
 test('every listed site is a real folder in this repository, on its own subdomain', () => {
-  assert.ok(sites.length >= 2);
   assert.equal(new Set(sites.map((s) => s.slug)).size, sites.length);
   for (const s of sites) {
     assert.match(s.slug, /^[a-z]+$/);
@@ -19,6 +18,17 @@ test('every listed site is a real folder in this repository, on its own subdomai
     assert.ok(existsSync(config), `sites/${s.slug} is missing`);
     assert.ok(readFileSync(config, 'utf8').includes(`site: 'https://${s.slug}.tidymagpie.com'`), `sites/${s.slug} is not configured for ${s.url}`);
     assert.ok(existsSync(here(`../../${s.slug}/src/pages/privacy.astro`)), `${s.slug} has no privacy page to link to`);
+  }
+});
+
+test('a site that is not listed is closed: it answers 410 everywhere and nothing on the homepage points to it', () => {
+  const listed = new Set(['home', ...sites.map((s) => s.slug)]);
+  const closed = readdirSync(here('../../')).filter((name) => statSync(here(`../../${name}`)).isDirectory() && !listed.has(name));
+  const pages = textFiles(fileURLToPath(here('../src'))).map((file) => readFileSync(file, 'utf8')).join('\n');
+  for (const slug of closed) {
+    assert.match(readFileSync(here(`../../${slug}/functions/[[path]].js`), 'utf8'), /status: 410/, slug);
+    assert.ok(!existsSync(here(`../../${slug}/src`)), `${slug} still has pages`);
+    assert.ok(!pages.includes(`${slug}.tidymagpie.com`), `the homepage still links to ${slug}`);
   }
 });
 
@@ -78,7 +88,7 @@ function textFiles(dir: string): string[] {
 test('one shared mailbox, and no other address or repository link anywhere on the sites', () => {
   const root = fileURLToPath(here('../../'));
   const files = textFiles(root);
-  assert.ok(files.length > 60, 'expected to scan every site folder');
+  for (const name of readdirSync(root)) if (statSync(join(root, name)).isDirectory()) assert.ok(files.some((file) => relative(root, file).startsWith(`${name}/`)), `expected to scan ${name}`);
   let mailboxSeen = 0;
   for (const file of files) {
     const text = readFileSync(file, 'utf8');
@@ -93,6 +103,6 @@ test('one shared mailbox, and no other address or repository link anywhere on th
       assert.ok(CREDITED_REPOSITORIES.includes(repository), `${where} links to github.com/${repository}`);
     }
   }
-  assert.ok(mailboxSeen >= sites.length + 1, 'each site and the homepage should give the mailbox');
+  assert.ok(mailboxSeen >= sites.length + 1, 'each open site and the homepage should give the mailbox');
   assert.ok(readFileSync(here('../src/lib/site.ts'), 'utf8').includes(`'${MAILBOX}'`));
 });

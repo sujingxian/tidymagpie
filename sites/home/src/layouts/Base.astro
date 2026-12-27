@@ -14,7 +14,7 @@ const { title, description, path } = Astro.props;
 const canonical = `${ORIGIN}${path}`;
 
 const nav = [
-  { href: '/#sites', label: 'Sites', current: false },
+  ...(sites.length > 0 ? [{ href: '/#sites', label: 'Sites', current: false }] : []),
   { href: '/how-we-work/', label: 'How we work', current: path.startsWith('/how-we-work/') },
   { href: '/updates/', label: 'Updates', current: path.startsWith('/updates/') },
   { href: '/about/', label: 'About', current: path.startsWith('/about/') },
@@ -60,14 +60,16 @@ const nav = [
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <div>
-          <h2>The sites</h2>
-          <ul>
-            {sites.map((s) => (
-              <li><a href={s.url}>{s.name}</a></li>
-            ))}
-          </ul>
-        </div>
+        {sites.length > 0 && (
+          <div>
+            <h2>The sites</h2>
+            <ul>
+              {sites.map((s) => (
+                <li><a href={s.url}>{s.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div>
           <h2>{BRAND}</h2>
           <ul>
@@ -80,8 +82,8 @@ const nav = [
         </div>
         <div>
           <p>
-            {BRAND} is independent. It is not affiliated with the companies or agencies whose games and data its sites
-            cover.
+            {BRAND} is independent.
+            {sites.length > 0 && 'It is not affiliated with the companies or agencies whose games and data its sites cover.'}
           </p>
           <p>Last updated {longDate(updated)}.</p>
         </div>

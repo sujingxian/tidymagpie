@@ -26,8 +26,8 @@ import { CONTACT, sites } from '../lib/site';
         update log on that site's Sources page. Not every message gets a personal reply.
       </p>
 
-      <h2>Which site is it about?</h2>
-      <ul>
+      {sites.length > 0 && <h2>Which site is it about?</h2>}
+      <ul hidden={sites.length === 0}>
         {sites.map((s) => (
           <li><a href={s.url}>{s.name}</a></li>
         ))}

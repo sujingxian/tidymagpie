@@ -17,17 +17,18 @@ const monthName = (key: string) => {
 
 <Base
   title="Updates: What Changed on Each Site, and When | Tidy Magpie"
-  description="A dated record of every change across the Tidy Magpie sites, and the date each site's facts were last checked against their sources."
+  description="A dated record of every change across the Tidy Magpie sites: what opened, what closed and what is different."
   path="/updates/"
 >
   <section class="page">
     <h1>Updates</h1>
     <p class="lede">
-      Every change to the {BRAND} sites, newest first. Each site keeps its own record; this page puts them together.
+      Every change to the {BRAND} sites, newest first.
+      {checked.length > 0 && 'Each site keeps its own record; this page puts them together.'}
     </p>
 
-    <h2>Last checked</h2>
-    <dl class="rules dated">
+    {checked.length > 0 && <h2>Last checked</h2>}
+    <dl class="rules dated" hidden={checked.length === 0}>
       {checked.map((s) => (
         <div class="dated-row">
           <dt>{longDate(s.updated)}</dt>

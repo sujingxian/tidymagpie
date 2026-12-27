@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://heaven.tidymagpie.com/sitemap-index.xml

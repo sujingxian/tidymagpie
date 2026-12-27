@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dateRange, mergeChanges, upcoming } from '../src/lib/feed.ts';
 
 const here = (p: string) => new URL(p, import.meta.url);
@@ -29,24 +29,12 @@ test('date ranges read naturally', () => {
   assert.equal(dateRange('2026-12-30', '2027-01-02'), '30 December 2026 to 2 January 2027');
 });
 
-test('the data the homepage reads from the other sites is there and well formed', () => {
-  const petit = json('../../petit/src/data/site.json');
-  const heaven = json('../../heaven/src/data/site.json');
-  const home = json('../src/data/sites.json');
-  const iso = /^\d{4}-\d{2}-\d{2}$/;
-  for (const d of [petit.preloadDate, petit.launchDate, heaven.release.date, petit.updated, heaven.updated]) {
-    assert.match(d, iso);
+test('the change log is well formed, newest first', () => {
+  const { changelog } = json('../src/data/sites.json');
+  assert.ok(changelog.length > 0);
+  for (const c of changelog) {
+    assert.match(c.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(/[.!]$/.test(c.text), `change text should be a sentence: ${c.text}`);
   }
-  for (const log of [petit.changelog, heaven.changelog, home.changelog]) {
-    assert.ok(log.length > 0);
-    for (const c of log) {
-      assert.match(c.date, iso);
-      assert.ok(/[.!]$/.test(c.text), `change text should be a sentence: ${c.text}`);
-    }
-  }
-  // Pages the homepage links to must exist.
-  for (const page of ['petit/src/pages/release.astro', 'petit/src/pages/checklist.astro', 'heaven/src/pages/release.astro']) {
-    assert.ok(existsSync(here(`../../${page}`)), page);
-  }
-  for (const s of ['petit', 'heaven']) assert.ok(existsSync(here(`../../${s}/src/pages/sources.astro`)), s);
+  assert.deepEqual(changelog.map((c: { date: string }) => c.date), changelog.map((c: { date: string }) => c.date).sort().reverse());
 });

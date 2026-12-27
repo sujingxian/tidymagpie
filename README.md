@@ -1,19 +1,24 @@
 # Tidy Magpie
 
-Small reference sites under `tidymagpie.com`. Each site lives in its own folder and deploys to its own subdomain.
-The brand homepage at the root domain lists them.
+Small reference sites under `tidymagpie.com`, each in its own folder with its own subdomain. All of them have closed; the
+last two went on 27 December 2026.
+
+Since 26 December 2026 the root domain shows Good Minutes, which is not in this repository. What it does not have, such as
+`/how-we-work/`, `/updates/` and the typeface file, still comes from `sites/home`.
 
 | Folder | Address | What it is |
 | --- | --- | --- |
-| `sites/home` | `tidymagpie.com` | Brand homepage: the directory of sites, how we work, about, contact, privacy |
-| `sites/petit` | `petit.tidymagpie.com` | Petit Planet companion: launch info, codes, neighbors, gift finder, birthdays, checklist |
-| `sites/aurora` | `aurora.tidymagpie.com` | Closed on 30 November 2026. Every address answers 410 Gone with a short notice |
-| `sites/heaven` | `heaven.tidymagpie.com` | Stranger Than Heaven companion: tracker for all 59 achievements act by act, release, editions, cast, gameplay systems, timeline |
+| `sites/home` | `tidymagpie.com`, behind Good Minutes | The former brand homepage. Still seen: how we work, updates, the typeface file |
+| `sites/petit` | `petit.tidymagpie.com` | Petit Planet companion. Closed on 27 December 2026 |
+| `sites/aurora` | `aurora.tidymagpie.com` | Aurora go or no-go for Australia and New Zealand. Closed on 30 November 2026 |
+| `sites/heaven` | `heaven.tidymagpie.com` | Stranger Than Heaven achievement tracker. Closed on 27 December 2026 |
+
+Every address of a closed site answers 410 Gone with a short notice.
 
 ## Working on a site
 
 ```bash
-cd sites/petit
+cd sites/home
 npm install
 npm run dev      # local preview
 npm run build    # static output in dist/
@@ -50,43 +55,26 @@ icon are drawn for this site.
 ```bash
 cd sites/home
 npm install
-npm test                          # the directory matches the real sites in this repository
+npm test                          # listed sites are real, closed ones answer 410 and are not linked
 npm run build
 node scripts/smoke.mjs            # browser check; needs: npm install --no-save puppeteer-core
 ```
 
-## Notes on `sites/aurora` (closed)
+## Closed sites
 
-The aurora site closed on 30 November 2026. The folder now holds only a stub: `functions/[[path]].js` answers every
-request with a short closing notice, status 410 Gone and `X-Robots-Tag: noindex`, so search engines drop the old pages
-instead of treating them as moved. `npm run build` writes the same notice to `dist/` because Pages needs an output
-folder. The old site is in the git history (last full version: commit `1e969ba`).
+A closed site's folder holds only a stub: `functions/[[path]].js` answers every request with a short closing notice, status
+410 Gone and `X-Robots-Tag: noindex`, so search engines drop the old pages instead of treating them as moved.
+`npm run build` writes the same notice to `dist/` because Pages needs an output folder.
 
-Once Google has dropped the old addresses, the Pages project and the `aurora` DNS record can be deleted in Cloudflare,
-and then this folder can go too.
+The sites themselves are in the git history. Last full versions: `1e969ba` for aurora, `f38de2d` for petit and heaven. To
+bring petit and heaven back, revert the commit that closed them.
 
-## Notes on `sites/heaven`
-
-Fully static. The tracker keeps its ticks in the visitor's browser (`localStorage`), and nothing is sent anywhere.
-
-- `src/data/achievements.json` is the list itself: 59 entries with group, act, hidden flag and a requirement
-  written in our own words. It comes from a pre-release list that SEGA has not confirmed, so check it against the
-  released game in launch week (15 January 2027) and note any change in `src/data/site.json`.
-- `src/lib/progress.ts` holds the counting and filter rules, `src/lib/ticks.ts` wires them to any list marked
-  with `data-ticklist`. The launch checklist reuses the same script with its own storage key.
-- Hidden story achievement names are masked until the visitor asks to see them.
-
-```bash
-cd sites/heaven
-npm install
-npm test                          # data integrity and the tick-list rules
-npm run build
-node scripts/smoke.mjs            # browser check; needs: npm install --no-save puppeteer-core
-```
+Once Google has dropped the old addresses, the Pages projects and the DNS records can be deleted in Cloudflare, and then
+the folders can go too.
 
 ## Contact address
 
-Every site gives the same public mailbox, `hello@tidymagpie.com`, and nothing else: no other email address and no
+Every page gives the same public mailbox, `hello@tidymagpie.com`, and nothing else: no other email address and no
 link to this repository. `npm test` in `sites/home` scans all site folders and fails if either appears.
 
 ## AdSense account

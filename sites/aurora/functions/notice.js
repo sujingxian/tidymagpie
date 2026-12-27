@@ -13,7 +13,7 @@ export const CLOSED_HTML = `<!doctype html>
   <body>
     <h1>This site has closed</h1>
     <p>Aurora Go/No-Go is no longer running, and its pages have been taken down.</p>
-    <p>The other Tidy Magpie sites are listed at <a href="https://tidymagpie.com/">tidymagpie.com</a>.</p>
+    <p>Tidy Magpie now makes <a href="https://tidymagpie.com/">Good Minutes</a>, full-screen timers you can watch.</p>
   </body>
 </html>
 `;

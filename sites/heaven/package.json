@@ -1,16 +1,10 @@
 {
-  "name": "tidymagpie-heaven",
+  "name": "tidymagpie-heaven-closed",
   "private": true,
   "type": "module",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "test": "node --test \"tests/*.test.ts\""
-  },
-  "dependencies": {
-    "@astrojs/sitemap": "latest",
-    "astro": "latest"
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"tests/*.test.js\""
   }
 }

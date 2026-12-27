@@ -22,8 +22,8 @@ import { BRAND, CONTACT, sites } from '../lib/site';
         achievements are left. The answers tend to be scattered across announcements, store pages and
         data feeds. Each {BRAND} site gathers one subject's answers into pages you can scan, filter or tick off.
       </p>
-      <p>There are {sites.length} sites so far:</p>
-      <ul>
+      <p hidden={sites.length === 0}>There are {sites.length} sites so far:</p>
+      <ul hidden={sites.length === 0}>
         {sites.map((s) => (
           <li><a href={s.url}>{s.name}</a></li>
         ))}
